@@ -1,0 +1,123 @@
+/* Design tokens: colour, type, space and motion. Sections switch theme by class (.bg-ink / .bg-paper / .bg-white). */
+@layer base {
+  :root {
+    /* palette */
+    --ink: #0a0e17;
+    --ink-2: #0f1522;
+    --ink-3: #161e2f;
+    --ink-4: #212b40;
+    --paper: #f5f6f8;
+    --paper-2: #eceef2;
+    --white: #ffffff;
+    --line: #e1e4ea;
+    --line-2: #eceef2;
+    --text: #0f1623;
+    --text-2: #414a5b;
+    --text-3: #667085;
+    --on-dark: #f4f2ec;
+    --on-dark-2: #b9bfcc;
+    --on-dark-3: #8c94a6;
+    --dark-rule: rgba(244, 242, 236, 0.13);
+    --accent: #ff6a2b; /* "ember": the one accent */
+    --accent-hover: #ff8147;
+    --accent-strong: #e4561d; /* large text on light surfaces */
+    --accent-ink: #c2410c; /* small text on light surfaces */
+    --danger: #b42318;
+    --field-border: #8b92a1;
+
+    /* type */
+    --sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* layout */
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+    --max: 78rem;
+    --header-h: 4.25rem;
+    --radius: 7px;
+    --radius-lg: 12px;
+
+    /* motion */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* the default theme is white */
+    --bg: var(--white);
+    --fg: var(--text);
+    --fg-2: var(--text-2);
+    --fg-3: var(--text-3);
+    --rule: var(--line);
+    --card: var(--paper);
+    --card-2: var(--paper-2);
+    --accent-text: var(--accent-ink);
+    --accent-display: var(--accent);
+    --heading-soft: var(--text-3); /* the second tone of a two-tone heading */
+    --focus: var(--accent-ink);
+    --btn-bg: var(--ink);
+    --btn-fg: #ffffff;
+    --btn-hover-bg: var(--accent);
+    --btn-hover-fg: var(--ink);
+    --btn-icon: var(--accent);
+    --grid-line: rgba(15, 22, 35, 0.05);
+  }
+
+  @media (min-width: 62rem) {
+    :root {
+      --header-h: 4.75rem;
+    }
+  }
+}
+
+@layer components {
+  .bg-white {
+    --bg: var(--white);
+    --card: var(--paper);
+    --card-2: var(--paper-2);
+  }
+  .bg-paper {
+    --bg: var(--paper);
+    --card: var(--white);
+    --card-2: var(--paper-2);
+  }
+  .bg-white,
+  .bg-paper {
+    --fg: var(--text);
+    --fg-2: var(--text-2);
+    --fg-3: var(--text-3);
+    --rule: var(--line);
+    --accent-text: var(--accent-ink);
+    --accent-display: var(--accent);
+    --heading-soft: var(--text-3);
+    --focus: var(--accent-ink);
+    --btn-bg: var(--ink);
+    --btn-fg: #ffffff;
+    --btn-hover-bg: var(--accent);
+    --btn-hover-fg: var(--ink);
+    --btn-icon: var(--accent);
+    --grid-line: rgba(15, 22, 35, 0.05);
+  }
+  /* the one dark band: the closing call to action and the footer */
+  .bg-ink {
+    --bg: var(--ink);
+    --fg: var(--on-dark);
+    --fg-2: var(--on-dark-2);
+    --fg-3: var(--on-dark-3);
+    --rule: var(--dark-rule);
+    --card: var(--ink-2);
+    --card-2: var(--ink-3);
+    --accent-text: var(--accent);
+    --accent-display: var(--accent);
+    --heading-soft: var(--on-dark-3);
+    --focus: var(--accent);
+    --btn-bg: var(--accent);
+    --btn-fg: var(--ink);
+    --btn-hover-bg: var(--accent-hover);
+    --btn-hover-fg: var(--ink);
+    --btn-icon: var(--ink);
+    --grid-line: rgba(244, 242, 236, 0.045);
+  }
+  .bg-paper,
+  .bg-white,
+  .bg-ink {
+    background: var(--bg);
+    color: var(--fg);
+  }
+}

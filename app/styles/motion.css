@@ -1,0 +1,108 @@
+/*
+ * Motion. Everything here is progressive and purposeful: content is never hidden unless script is running and the visitor
+ * has not asked for reduced motion, and a fail-safe (set from the page head) reveals everything if the observer never starts.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mega-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@layer components {
+  .page-in {
+    animation: page-in 0.4s ease backwards;
+  }
+  .faq details[open] > p {
+    animation: faq-in 0.3s var(--ease);
+  }
+
+  /* index of a staggered child, set by CSS so the markup needs no inline styles */
+  [data-stagger] > :nth-child(1) { --i: 0; }
+  [data-stagger] > :nth-child(2) { --i: 1; }
+  [data-stagger] > :nth-child(3) { --i: 2; }
+  [data-stagger] > :nth-child(4) { --i: 3; }
+  [data-stagger] > :nth-child(5) { --i: 4; }
+  [data-stagger] > :nth-child(6) { --i: 5; }
+  [data-stagger] > :nth-child(7) { --i: 6; }
+  [data-stagger] > :nth-child(8) { --i: 7; }
+  [data-stagger] > :nth-child(9) { --i: 8; }
+  [data-stagger] > :nth-child(n + 10) { --i: 9; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise 0.75s var(--ease) backwards;
+      animation-delay: calc(var(--i, 0) * 90ms + 40ms);
+    }
+
+    /* scroll reveals: hidden only while script is running, until the element has been seen */
+    .js:not(.reveal-failsafe) [data-reveal]:not(.is-in),
+    .js:not(.reveal-failsafe) [data-stagger]:not(.is-in) > * {
+      opacity: 0;
+    }
+    [data-reveal].is-in {
+      animation: reveal-up 0.8s var(--ease) backwards;
+    }
+    [data-stagger].is-in > * {
+      animation: reveal-up 0.7s var(--ease) backwards;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    /* the slow flow along connectors in the drawings */
+    .link,
+    .arch-edge,
+    .wv-flow {
+      animation: flow 2.4s linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+/*
+ * AvenstackTech: global styles.
+ * Tailwind supplies the reset (preflight); everything visible is written here as plain CSS, split by concern. All of it
+ * sits in cascade layers, so a utility class would still win if one were ever used.
+ */
+@import "tailwindcss";
+
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/layout.css";
+@import "./styles/chrome.css";
+@import "./styles/components.css";
+@import "./styles/home.css";
+@import "./styles/pages.css";
+@import "./styles/forms.css";
+@import "./styles/scene.css";
+@import "./styles/motion.css";

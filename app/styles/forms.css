@@ -1,0 +1,309 @@
+/* The inquiry form. It sits on a white card, so it uses the light palette directly. */
+@layer components {
+  .form {
+    display: grid;
+    gap: 1.6rem;
+    color: var(--text);
+  }
+  .form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .form-intents legend {
+    margin-bottom: 0.7rem;
+    color: var(--text-3);
+  }
+  .form-grid {
+    display: grid;
+    gap: 1.6rem 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* intent: three choices, one control */
+  .seg {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--paper-2);
+  }
+  .seg label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .seg input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .seg span {
+    display: grid;
+    place-items: center;
+    min-height: 2.9rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--text-2);
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .seg label:hover span {
+    color: var(--text);
+  }
+  .seg label.is-on span {
+    background: var(--white);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(10, 14, 23, 0.18), 0 0 0 1px rgba(10, 14, 23, 0.06);
+  }
+  .seg input:focus-visible + span {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+  @media (min-width: 40rem) {
+    .seg {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* fields */
+  .field {
+    min-width: 0;
+  }
+  .field label,
+  .field legend {
+    display: block;
+    margin-bottom: 0.45rem;
+    padding: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .req {
+    color: var(--accent-ink);
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius);
+    background: var(--white);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  .field textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+  .field ::placeholder {
+    color: #767d8c;
+    opacity: 1;
+  }
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--text);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--text);
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 1px;
+  }
+  .field [aria-invalid="true"] {
+    border-color: var(--danger);
+    background: #fff7f6;
+  }
+  .select {
+    position: relative;
+  }
+  .select select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.6rem;
+    cursor: pointer;
+  }
+  .select svg {
+    position: absolute;
+    right: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-3);
+    pointer-events: none;
+  }
+  .field-help {
+    margin-top: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--text-3);
+  }
+  .field-count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .field-error {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--danger);
+  }
+  .field-error::before {
+    content: "";
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: 0.12rem;
+    border-radius: 50%;
+    background: var(--danger);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v6M12 16.5v.5' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='11' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v6M12 16.5v.5' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='11' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* budget: a row of choices */
+  .choice-grid {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choice {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .field .choice {
+    margin: 0;
+    font-weight: 500;
+  }
+  .choice input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .choice span {
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius);
+    background: var(--white);
+    font-size: 0.92rem;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--text);
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+  .choice:hover span {
+    border-color: var(--text);
+  }
+  .choice input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--on-dark);
+    font-weight: 600;
+  }
+  .choice input:focus-visible + span {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+  .has-error .choice span {
+    border-color: var(--danger);
+  }
+  @media (min-width: 40rem) {
+    .choice-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* honeypot: off-screen for people and assistive technology */
+  .hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .form-foot .btn {
+    min-width: 12rem;
+  }
+  .form-privacy {
+    flex: 1 1 14rem;
+    font-size: 0.85rem;
+    color: var(--text-3);
+  }
+  .form-status:empty {
+    display: none;
+  }
+  .form-status {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .form-status.is-error {
+    border: 1px solid #f0b8b0;
+    background: #fff3f1;
+    color: var(--danger);
+  }
+  @media (max-width: 29.99rem) {
+    .form-foot .btn {
+      width: 100%;
+    }
+  }
+
+  /* after sending */
+  .form-done {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem) 0.5rem;
+    text-align: center;
+    color: var(--text-2);
+  }
+  .form-done h2 {
+    color: var(--text);
+    max-width: 24ch;
+  }
+  .form-done p {
+    max-width: 30rem;
+  }
+  .form-done-icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+  }
+}
