@@ -1,0 +1,558 @@
+/* The company layer: the hero's capability panel, the trust bar, the delivery team, engagement models, standards and global delivery. */
+@layer components {
+  /* ---- the hero's capability panel (ink) ---- */
+  .capability {
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    border: 1px solid var(--ink-4);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 40px 70px -48px rgba(10, 14, 23, 0.7);
+  }
+  .capability-head {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .capability-title {
+    margin-top: 0.3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .capability-layers > li {
+    display: grid;
+    gap: 0.7rem 1.5rem;
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .capability-layer {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .capability-n {
+    padding-top: 0.2rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .capability-layer b {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .capability-layer small {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--fg-3);
+  }
+  .capability-services a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: var(--fg-2);
+    transition: color 0.2s;
+  }
+  .capability-services a svg:first-child {
+    flex: none;
+    color: var(--fg-3);
+    transition: color 0.2s;
+  }
+  .capability-services a span {
+    flex: 1;
+    min-width: 0;
+  }
+  .capability-arrow {
+    flex: none;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s, transform 0.25s var(--ease);
+  }
+  .capability-services a:hover,
+  .capability-services a:focus-visible {
+    color: var(--fg);
+  }
+  .capability-services a:hover svg:first-child,
+  .capability-services a:focus-visible svg:first-child {
+    color: var(--accent);
+  }
+  .capability-services a:hover .capability-arrow,
+  .capability-services a:focus-visible .capability-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .capability-foot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .capability-foot svg {
+    transition: transform 0.25s var(--ease);
+  }
+  .capability-foot:hover svg {
+    transform: translateX(3px);
+  }
+  @media (min-width: 40rem) {
+    .capability-layers > li {
+      grid-template-columns: 11.5rem minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 62rem) and (max-width: 74.99rem) {
+    .capability-layers > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---- the trust bar under the hero ---- */
+  .trust {
+    display: grid;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+  .trust li {
+    display: flex;
+    gap: 1rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .trust li:last-child {
+    border-bottom: 0;
+  }
+  .trust-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    color: var(--accent-text);
+  }
+  .trust b {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+  .trust p {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+  @media (min-width: 40rem) {
+    .trust {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+    .trust li:nth-last-child(2) {
+      border-bottom: 0;
+    }
+  }
+  @media (min-width: 75rem) {
+    .trust {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 0;
+    }
+    .trust li {
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 1.6rem 1.75rem 0.25rem 0;
+      border-bottom: 0;
+    }
+    .trust li + li {
+      padding-left: 1.75rem;
+      border-left: 1px solid var(--rule);
+    }
+  }
+
+  /* ---- company figures (shown only once configured) ---- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem 2rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .stats-hero {
+    margin-top: 1.5rem;
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .stats dd {
+    font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+  .stats dt {
+    margin-top: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+
+  .stats-about {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .about-roles {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  @media (min-width: 62rem) {
+    .about-roles .roles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2rem, 5vw, 4rem);
+    }
+  }
+
+  /* ---- the delivery team: ruled rows ---- */
+  .roles {
+    border-top: 1px solid var(--rule);
+  }
+  .roles li {
+    display: flex;
+    gap: 1.1rem;
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .role-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent-text);
+  }
+  .roles p {
+    margin-top: 0.3rem;
+    max-width: 36rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+
+  /* ---- engagement models: three ruled columns ---- */
+  .models-wrap {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .models {
+    display: grid;
+    gap: 2rem;
+  }
+  .models li {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--fg);
+  }
+  .models .h3 {
+    margin: 0.6rem 0 0.7rem;
+  }
+  .models li > p:not(.label):not(.models-best) {
+    color: var(--fg-2);
+  }
+  .models-best {
+    margin-top: auto;
+    padding-top: 1.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--fg);
+  }
+  .models-best span {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  @media (min-width: 48rem) {
+    .models {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  /* ---- governance: four numbered columns ---- */
+  .governance {
+    display: grid;
+    gap: 1.75rem 2rem;
+  }
+  .governance li {
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .governance-n {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-text);
+  }
+  .governance p {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+  @media (min-width: 40rem) {
+    .governance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 62rem) {
+    .governance {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- engineering standards: one ruled grid, not separate cards ---- */
+  .standards {
+    display: grid;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    overflow: hidden;
+  }
+  .standards li {
+    padding: clamp(1.4rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .standards li:last-child {
+    border-bottom: 0;
+  }
+  .standards-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--accent-text);
+  }
+  .standards p {
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--fg-2);
+  }
+  @media (min-width: 48rem) {
+    .standards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .standards li {
+      border-right: 1px solid var(--rule);
+    }
+    .standards li:nth-child(2n) {
+      border-right: 0;
+    }
+    .standards li:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+  }
+  @media (min-width: 62rem) {
+    .standards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .standards li,
+    .standards li:nth-child(2n) {
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .standards li:nth-child(3n) {
+      border-right: 0;
+    }
+    .standards li:nth-last-child(-n + 3) {
+      border-bottom: 0;
+    }
+  }
+  .section-note {
+    max-width: 46rem;
+    margin-top: 1.75rem;
+    font-size: 0.95rem;
+    color: var(--fg-3);
+  }
+
+  /* ---- global delivery ---- */
+  .global {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  .practices {
+    border-top: 1px solid var(--rule);
+  }
+  .practices li {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .practices b {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .practices p {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+  .market-notes {
+    border-top: 1px solid var(--rule);
+  }
+  .market-notes div {
+    display: grid;
+    gap: 0.3rem 1.5rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .market-notes dt {
+    font-weight: 600;
+  }
+  .market-notes dd {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+  .market-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .market-list li {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--fg-2);
+  }
+  @media (min-width: 48rem) {
+    .market-notes div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 62rem) {
+    .global {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+
+  /* ---- delivered products: copy beside the 3D scene ---- */
+  .work-split {
+    align-items: center;
+  }
+  .work-visual {
+    position: relative;
+    margin-inline: -4%;
+  }
+  @media (min-width: 62rem) {
+    .work-split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .work-visual {
+      margin-inline: -2% -8%;
+    }
+  }
+
+  /* ---- clients and quotes (shown only once supplied) ---- */
+  .proof {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .proof-label {
+    text-align: center;
+  }
+  .proof-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+    margin-top: 1.5rem;
+    color: var(--fg-2);
+  }
+  .proof-logos li {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .quotes {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .quotes blockquote {
+    max-width: 46rem;
+    margin-inline: auto;
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  .quotes footer {
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    color: var(--fg-3);
+  }
+  .quotes footer b {
+    color: var(--fg);
+  }
+
+  /* ---- the team (About; shown only once supplied) ---- */
+  .team-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+  .team-photo {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    aspect-ratio: 1;
+  }
+  .team-role {
+    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    color: var(--accent-text);
+  }
+  .team-grid li > p:not(.team-role) {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--fg-2);
+  }
+  .team-grid a {
+    display: inline-block;
+    margin-top: 0.7rem;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

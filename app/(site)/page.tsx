@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { Carousel } from "@/components/Carousel";
 import { CaseStudyCard } from "@/components/CaseStudies";
+import { CapabilityPanel, FactsBar, GlobalDelivery, ModelColumns, ProofStrip, RoleList, StandardsGrid, TrustBar } from "@/components/Company";
 import { CtaBand } from "@/components/CtaBand";
 import { DeviceShowcase } from "@/components/DeviceShowcase";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceExplorer, type ExplorerItem } from "@/components/ServiceExplorer";
 import { Faq, LinkArrow, SectionHead, d } from "@/components/ui";
-import { faqs, industries, principles, processStages, techGroups } from "@/lib/content";
+import { audiences, faqs, industries, processStages, techGroups } from "@/lib/content";
 import { cta } from "@/lib/nav";
 import { defaultDescription, defaultTitle, faqJsonLd, graph, pageMeta } from "@/lib/seo";
 import { layers, services } from "@/lib/services";
@@ -40,62 +40,50 @@ export default function HomePage() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow rise" style={d(0)}>
-              Software engineering · AI · Digital products
+              Software engineering company
             </p>
             <h1 className="h-display rise" style={d(1)} id="hero-title">
               We engineer intelligent software and digital products that help businesses <em>move forward.</em>
             </h1>
             <p className="lead rise" style={d(2)}>
-              AvenstackTech builds custom software, AI systems and SaaS products for startups, growing businesses and established
-              companies. We start from the business problem, then build what solves it.
+              AvenstackTech is a software engineering company. Our teams of engineers, architects, designers and QA specialists
+              design, build and run custom software, AI systems and cloud platforms for organisations internationally.
             </p>
             <div className="btn-row rise" style={d(3)}>
               <Link href={cta.project.href} className="btn btn-primary btn-lg">
                 {cta.project.label}
                 <Icon name="arrow-right" size={18} />
               </Link>
-              <Link href={cta.work.href} className="btn btn-secondary btn-lg">
-                {cta.work.label}
+              <Link href={cta.discovery.href} className="btn btn-secondary btn-lg">
+                {cta.discovery.label}
               </Link>
             </div>
-            <ul className="hero-points rise" style={d(4)}>
-              <li>
-                <Icon name="check" size={18} /> A written plan before we build
-              </li>
-              <li>
-                <Icon name="check" size={18} /> Working software every iteration
-              </li>
-              <li>
-                <Icon name="check" size={18} /> Documented and handed over
-              </li>
-            </ul>
           </div>
           <div className="hero-visual rise" style={d(2)}>
-            <DeviceShowcase
-              priority
-              label="A laptop, a tablet and a phone on a studio floor. Their screens show real client projects, including Woodward, Cordial Health, Precision Grading and the Ask Mama app."
-            />
-            <p className="hero-caption">
-              <span>Screens from real projects</span>
-              <LinkArrow href={cta.work.href}>{cta.work.label}</LinkArrow>
-            </p>
+            <CapabilityPanel />
           </div>
+        </div>
+        <div className="wrap">
+          <TrustBar />
+          <FactsBar className="stats-hero" />
         </div>
       </section>
 
-      {/* ---- services ---- */}
+      <ProofStrip />
+
+      {/* ---- capabilities ---- */}
       <section className="section bg-paper" id="services" aria-labelledby="services-title">
         <div className="wrap">
           <SectionHead
             n="01"
-            eyebrow="Services"
+            eyebrow="Capabilities"
             id="services-title"
             title={
               <>
-                Nine ways we help a business <em>move forward</em>
+                Nine services, <em>one engineering team</em>
               </>
             }
-            lead="Choose a service to see the problem it answers, how we approach it and what you receive."
+            lead="From a single product to a connected platform. Choose a service to see the problem it answers, how we approach it and what you receive."
           />
           <div data-reveal>
             <ServiceExplorer items={explorerItems} />
@@ -106,81 +94,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---- why ---- */}
-      <section className="section bg-white" id="why" aria-labelledby="why-title">
-        <div className="wrap split">
-          <div className="split-sticky">
-            <SectionHead
-              n="02"
-              eyebrow="Why AvenstackTech"
-              id="why-title"
-              title={
-                <>
-                  An engineering partner that <em>starts with your business</em>
-                </>
-              }
-              lead="Software projects go wrong in predictable ways. These are the principles we run every engagement on to avoid them."
-            />
-            <Link href="/about" className="btn btn-secondary" data-reveal>
-              About AvenstackTech
-            </Link>
-          </div>
-          <ol className="principles" data-stagger>
-            {principles.map((p, i) => (
-              <li key={p.title}>
-                <span className="principle-n">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="h3">{p.title}</h3>
-                  <p>{p.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ---- work ---- */}
-      <section className="section bg-paper section-flush-bottom" id="work" aria-labelledby="work-title">
-        <div className="wrap">
-          <SectionHead
-            n="03"
-            eyebrow="Work"
-            id="work-title"
-            title={
-              <>
-                Products in <em>production</em>
-              </>
-            }
-            lead="A selection of live work across healthcare, sales training, collectibles and construction. The Work page also lists further projects and published mobile apps."
-          />
-        </div>
-        <Carousel label="Featured projects, scroll sideways">
-          {caseStudies.map((c) => (
-            <CaseStudyCard key={c.id} c={c} />
-          ))}
-        </Carousel>
-        <div className="wrap section-foot" data-reveal>
-          <Link href={cta.work.href} className="btn btn-primary">
-            {cta.work.label}
-            <Icon name="arrow-right" size={18} />
-          </Link>
-        </div>
-      </section>
-
-      {/* ---- industries ---- */}
+      {/* ---- who we work with ---- */}
       <section className="section bg-white" id="industries" aria-labelledby="industries-title">
         <div className="wrap">
           <SectionHead
-            n="04"
-            eyebrow="Industries"
+            n="02"
+            eyebrow="Clients and industries"
             id="industries-title"
             title={
               <>
-                Where the work <em>applies</em>
+                Built for organisations <em>at every stage</em>
               </>
             }
-            lead="The problems differ by sector, but the pattern is familiar: disconnected tools, manual hand-offs and software that has not kept pace."
+            lead="Startups, growing businesses and established companies, across eight industries. The problems differ by sector; the pattern is familiar: disconnected tools, manual hand-offs and software that has not kept pace."
           />
+          <ul className="audience" aria-label="Who we help" data-stagger>
+            {audiences.map((a) => (
+              <li key={a.label}>
+                <p className="label">{a.label}</p>
+                <h3 className="audience-title">{a.title}</h3>
+                <p>{a.text}</p>
+              </li>
+            ))}
+          </ul>
           <ul className="industry-list" data-stagger>
             {industries.map((i) => (
               <li key={i.slug}>
@@ -200,11 +136,111 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ---- delivery process ---- */}
+      <section className="section bg-paper" id="process" aria-labelledby="process-title">
+        <div className="wrap">
+          <SectionHead
+            n="03"
+            eyebrow="How we deliver"
+            id="process-title"
+            title={
+              <>
+                A governed path from <em>brief to production</em>
+              </>
+            }
+            lead="Six delivery stages, each with a defined output and a decision point at the end. You always know what is done, what is next and what we need from you."
+          />
+          <ol className="steps" data-stagger>
+            {processStages.map((s) => (
+              <li key={s.n}>
+                <span className="steps-n">{s.n}</span>
+                <h3 className="h4">{s.title}</h3>
+                <p>{s.goal}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="section-foot" data-reveal>
+            <LinkArrow href="/process">See how we deliver, stage by stage</LinkArrow>
+          </p>
+        </div>
+      </section>
+
+      {/* ---- delivery team and engagement models ---- */}
+      <section className="section bg-white" id="team" aria-labelledby="team-title">
+        <div className="wrap">
+          <div className="split">
+            <div className="split-sticky">
+              <SectionHead
+                n="04"
+                eyebrow="Delivery team"
+                id="team-title"
+                title={
+                  <>
+                    A delivery team, <em>not a single contractor</em>
+                  </>
+                }
+                lead="Every engagement is staffed with the roles the work needs, under one accountable lead. Team size and composition are set in the written plan, at the Define stage."
+              />
+              <Link href="/about" className="btn btn-secondary" data-reveal>
+                About AvenstackTech
+              </Link>
+            </div>
+            <RoleList />
+          </div>
+          <div className="models-wrap">
+            <h3 className="mini-label" data-reveal>
+              Ways to engage
+            </h3>
+            <ModelColumns />
+          </div>
+        </div>
+      </section>
+
+      {/* ---- engineering standards ---- */}
+      <section className="section bg-paper" id="standards" aria-labelledby="standards-title">
+        <div className="wrap">
+          <SectionHead
+            n="05"
+            eyebrow="Engineering standards"
+            id="standards-title"
+            title={
+              <>
+                Built to scale, <em>secure and maintainable</em>
+              </>
+            }
+            lead="Larger systems fail in predictable ways. These are the standards every engagement is built to, so the software holds up as usage, data and teams grow."
+          />
+          <StandardsGrid />
+          <p className="section-note" data-reveal>
+            Sector regulations and your customers&rsquo; security requirements are scoped at the Define stage, so the plan covers what your
+            business is held to.
+          </p>
+        </div>
+      </section>
+
+      {/* ---- global delivery ---- */}
+      <section className="section bg-white" id="global" aria-labelledby="global-title">
+        <div className="wrap">
+          <SectionHead
+            n="06"
+            eyebrow="Global delivery"
+            id="global-title"
+            title={
+              <>
+                Delivery that works <em>across time zones</em>
+              </>
+            }
+            lead="We work remotely with organisations internationally. The way we communicate keeps a project moving whether or not both teams are online at the same time."
+          />
+          <GlobalDelivery />
+        </div>
+      </section>
+
       {/* ---- technology ---- */}
       <section className="section bg-paper" id="technology" aria-labelledby="tech-title">
         <div className="wrap">
           <SectionHead
-            n="05"
+            n="07"
             eyebrow="Technology"
             id="tech-title"
             title={
@@ -234,32 +270,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---- process ---- */}
-      <section className="section bg-white" id="process" aria-labelledby="process-title">
+      {/* ---- delivered products ---- */}
+      <section className="section bg-white" id="work" aria-labelledby="work-title">
         <div className="wrap">
-          <SectionHead
-            n="06"
-            eyebrow="How we work"
-            id="process-title"
-            title={
-              <>
-                A clear path from <em>idea to launch</em>
-              </>
-            }
-            lead="Six stages, each ending with something you can review. You always know what is done, what is next and what we need from you."
-          />
-          <ol className="steps" data-stagger>
-            {processStages.map((s) => (
-              <li key={s.n}>
-                <span className="steps-n">{s.n}</span>
-                <h3 className="h4">{s.title}</h3>
-                <p>{s.goal}</p>
-              </li>
+          <div className="split work-split">
+            <div>
+              <SectionHead
+                n="08"
+                eyebrow="Delivered products"
+                id="work-title"
+                title={
+                  <>
+                    Live products, <em>delivered for clients</em>
+                  </>
+                }
+                lead="Web platforms, AI systems and mobile apps across healthcare, sales technology, collectibles and construction, each in production today."
+              />
+              <Link href={cta.work.href} className="btn btn-primary" data-reveal>
+                {cta.work.label}
+                <Icon name="arrow-right" size={18} />
+              </Link>
+            </div>
+            <div className="work-visual">
+              <DeviceShowcase label="A laptop, a tablet and a phone on a studio floor, with screens from client products including Woodward, Cordial Health, Precision Grading and the Ask Mama app." />
+            </div>
+          </div>
+          <ul className="work-grid" data-stagger>
+            {caseStudies.slice(0, 3).map((c) => (
+              <CaseStudyCard key={c.id} c={c} />
             ))}
-          </ol>
-          <p className="section-foot" data-reveal>
-            <LinkArrow href="/process">See the full process</LinkArrow>
-          </p>
+          </ul>
         </div>
       </section>
 
@@ -268,7 +308,7 @@ export default function HomePage() {
         <div className="wrap split">
           <div className="split-sticky">
             <SectionHead
-              n="07"
+              n="09"
               eyebrow="Questions"
               id="faq-title"
               title={

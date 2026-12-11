@@ -29,6 +29,38 @@ export interface Founder {
   linkedin?: string;
 }
 
+export interface TeamMember {
+  name: string;
+  role: string;
+  /** One or two sentences, written by or approved by the person. */
+  bio?: string;
+  /** Optional path to a portrait in /public, e.g. "/team/jane.jpg". */
+  photo?: string;
+  linkedin?: string;
+}
+
+/** A client the company has permission to name. Names only, or a logo in /public when the client has approved it. */
+export interface ClientLogo {
+  name: string;
+  /** Path in /public, e.g. "/clients/acme.svg". Without it the name is shown as text. */
+  logo?: string;
+  href?: string;
+}
+
+/** A client's own words, shown only with their permission. */
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+}
+
+/** A company fact that has been supplied, ready to display. */
+export interface Fact {
+  value: string;
+  label: string;
+}
+
 export const company = {
   name: "AvenstackTech",
   /** Used where the full name is too long, e.g. the wordmark. */
@@ -64,6 +96,45 @@ export const company = {
  *   };
  */
 export const founder: Founder | null = null;
+
+/**
+ * The people on the team, for the About page. Empty until real, approved information is supplied: no names, roles or
+ * photographs are invented. Example of the shape:
+ *
+ *   export const team: TeamMember[] = [
+ *     { name: "Full Name", role: "Head of Engineering", bio: "One or two sentences.", photo: "/team/full-name.jpg" },
+ *   ];
+ */
+export const team: TeamMember[] = [];
+
+/**
+ * Clients the company may name publicly, and their approved quotes. Both stay empty until a client has agreed, and the
+ * "Trusted by" strip and testimonials on the home page appear only when something is here.
+ */
+export const clients: ClientLogo[] = [];
+export const testimonials: Testimonial[] = [];
+
+/**
+ * The markets the company serves. These come from the brief for the site; edit the list if it changes. They appear in the
+ * footer and on the Global delivery section.
+ */
+export const markets = ["United Kingdom", "United States", "United Arab Emirates", "Saudi Arabia", "Australia"] as const;
+
+/**
+ * Company facts that appear as numbers on the home and About pages. None are shown until they are supplied through
+ * environment variables (see .env.example), so the site never prints a figure that has not been confirmed.
+ */
+const factEnv = (name: string, label: string, pattern: RegExp): Fact | null => {
+  const value = env(name);
+  return value && pattern.test(value) ? { value, label } : null;
+};
+
+export const facts: Fact[] = [
+  factEnv("NEXT_PUBLIC_FOUNDED_YEAR", "Year founded", /^\d{4}$/),
+  factEnv("NEXT_PUBLIC_TEAM_SIZE", "People in the team", /^[\w+.,\- ]{1,12}$/),
+  factEnv("NEXT_PUBLIC_PROJECTS_DELIVERED", "Projects delivered", /^[\w+.,\- ]{1,12}$/),
+  factEnv("NEXT_PUBLIC_COUNTRIES_SERVED", "Countries served", /^[\w+.,\- ]{1,12}$/),
+].filter((f): f is Fact => f !== null);
 
 /** The tel: href for the phone number, digits and a leading plus only. */
 export const phoneHref = company.phone ? `tel:${company.phone.replace(/[^\d+]/g, "")}` : null;

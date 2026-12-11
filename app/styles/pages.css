@@ -210,9 +210,16 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .usecases-3,
-    .approach-grid-3,
-    .discipline-grid {
+    .approach-grid-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .discipline-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 75rem) {
+    .discipline-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   @media (min-width: 40rem) and (max-width: 61.99rem) {

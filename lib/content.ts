@@ -1,9 +1,11 @@
 import type { IconName } from "@/components/Icon";
 
 /**
- * Shared written content: principles, the delivery process, industries, technology and common questions.
- * Statements about how we work describe the approach AvenstackTech takes; none cites a client, a number of years,
- * a team size, a certification or a result, because none have been supplied.
+ * Shared written content: principles, the delivery process and team model, engineering standards, industries,
+ * technology and common questions. Statements about how we work describe the approach AvenstackTech takes; none cites a
+ * client, a number of years, a headcount, a certification or a result, because none have been supplied. Company facts
+ * that can be confirmed (founding year, team size, projects delivered) are configured in lib/company.ts and shown only
+ * once they are set.
  */
 
 /* ---- why AvenstackTech: the principles the engineering is run on ---- */
@@ -237,6 +239,10 @@ export const faqs: { q: string; a: string }[] = [
     a: "We work on focused, well-scoped projects as well as larger programmes. The inquiry form asks for an estimated budget so that we can reply with a realistic suggestion, and a smaller first phase is often the right way to begin.",
   },
   {
+    q: "Can you deliver large, multi-phase projects?",
+    a: "Yes. Larger programmes are split into scoped phases, each with its own milestones, budget and release, under one accountable engagement lead. The team's size and composition are agreed in the written plan, so progress and spend stay visible throughout.",
+  },
+  {
     q: "How do you price work?",
     a: "After discovery we propose a scope, a plan and a price. Depending on the project that may be a fixed price for a defined phase or a time-based arrangement with a cap. We explain the options and put the terms in writing before work starts.",
   },
@@ -273,5 +279,127 @@ export const aboutBeliefs: { title: string; text: string }[] = [
   { title: "Partnership over hand-offs", text: "We work alongside your team and are open about progress, trade-offs and mistakes." },
 ];
 
+/* ---- the company: how an engagement is staffed, run and governed ---- */
+
+/** The four statements under the home page hero: what working with the company is like. */
+export const trustPoints: { icon: IconName; title: string; text: string }[] = [
+  { icon: "users", title: "Cross-functional teams", text: "Engineers, architects, designers, QA and DevOps working as one delivery team." },
+  { icon: "calendar", title: "Milestone-based delivery", text: "A written plan, agreed milestones and a demo of working software every iteration." },
+  { icon: "shield", title: "Engineering standards", text: "Code review, automated testing, CI/CD and security practice on every project." },
+  { icon: "globe", title: "Built for international clients", text: "Remote delivery, written communication and calls scheduled around your working day." },
+];
+
+/** The roles an engagement is staffed with. Team size and composition are set in the written plan, so no headcount is stated. */
+export const deliveryRoles: { icon: IconName; role: string; text: string }[] = [
+  { icon: "target", role: "Engagement lead", text: "Accountable for the plan, budget and communication, and your single point of contact." },
+  { icon: "layers", role: "Solution architect", text: "Owns the technical design, the technology choices and the decisions that are expensive to reverse." },
+  { icon: "code", role: "Software engineers", text: "Build, review and test the product in iterations: front end, back end, mobile and AI as the work requires." },
+  { icon: "pen", role: "Product designer", text: "Researches users, designs the interface and keeps the design system coherent as the product grows." },
+  { icon: "check", role: "QA engineer", text: "Plans and automates testing, and signs off each release against the agreed acceptance criteria." },
+  { icon: "cloud", role: "DevOps and cloud engineer", text: "Builds the pipelines and infrastructure, and sets up monitoring, backups and security controls." },
+];
+
+/** How a delivery is governed, in the order a client meets it. */
+export const governance: { icon: IconName; title: string; text: string }[] = [
+  { icon: "calendar", title: "A written plan", text: "Scope, milestones, budget and team agreed in writing before build starts, and kept up to date." },
+  { icon: "message", title: "Regular reporting", text: "A demo every iteration, written progress notes and a shared list of risks and open decisions." },
+  { icon: "workflow", title: "Controlled change", text: "Changes to scope are estimated and agreed before they are built, so budget and timeline stay honest." },
+  { icon: "check", title: "Acceptance and sign-off", text: "Each milestone ends with acceptance criteria you review and approve before the next begins." },
+];
+
+export interface EngagementModel {
+  name: string;
+  text: string;
+  bestFor: string;
+}
+
+/** The ways of engaging, consistent with the pricing answer in the questions below. */
+export const engagementModels: EngagementModel[] = [
+  {
+    name: "Fixed-scope project",
+    text: "A defined scope, price and timeline for well-understood work such as a first release, an integration or a redesign.",
+    bestFor: "Clear requirements and a set budget",
+  },
+  {
+    name: "Phased programme",
+    text: "Larger builds delivered as a series of scoped phases, each with its own milestones, budget and release, so progress and spend stay visible.",
+    bestFor: "Platforms, multi-system work and long roadmaps",
+  },
+  {
+    name: "Ongoing support and evolution",
+    text: "After launch: monitoring, fixes, updates and new features under an agreed arrangement, or a clean handover to your own team.",
+    bestFor: "Live products that keep evolving",
+  },
+];
+
+/** The standards every engagement is built to: what makes software hold up as usage, data and teams grow. */
+export const standards: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: "layers",
+    title: "Architecture for growth",
+    text: "Clear service boundaries, caching and queues where they pay off, and a data model designed for the volumes you expect, with the key decisions recorded.",
+  },
+  {
+    icon: "check",
+    title: "Quality gates",
+    text: "Peer code review, automated unit, integration and end-to-end tests, and pipelines that stop a release when the checks fail.",
+  },
+  {
+    icon: "lock",
+    title: "Security by design",
+    text: "Role-based access, input validation, encryption in transit and at rest, secrets management and dependency scanning, reviewed before each release.",
+  },
+  {
+    icon: "pulse",
+    title: "Reliability",
+    text: "Monitoring, alerting, backups and a rehearsed recovery, with a runbook so your team can operate what we build.",
+  },
+  {
+    icon: "rocket",
+    title: "Performance",
+    text: "Performance targets and load testing against realistic traffic before launch, rather than after the first incident.",
+  },
+  {
+    icon: "book",
+    title: "Documentation and handover",
+    text: "Architecture, API and run documentation delivered with the code, so the system never depends on knowing us personally.",
+  },
+];
+
+/** How distance and time zones are handled. */
+export const globalPractices: { title: string; text: string }[] = [
+  { title: "Written first", text: "Specifications, decisions and progress live in shared documents, not in someone's memory of a call." },
+  { title: "Demos on a schedule", text: "A demo every iteration, recorded for anyone who cannot attend live." },
+  { title: "Calls in your working day", text: "Meetings are scheduled in your hours, with an agreed window of overlap." },
+  { title: "One accountable lead", text: "A single point of contact for the whole engagement, whatever the size of the team." },
+];
+
+/** What is considered for each market. These describe how work is approached, not a legal opinion or a certification. */
+export const marketNotes: { region: string; text: string }[] = [
+  { region: "United Kingdom", text: "Data-protection requirements such as UK GDPR are considered in the design of any system that handles personal data." },
+  { region: "United States", text: "Architecture and security controls are documented to support your own vendor and security reviews." },
+  { region: "UAE and Saudi Arabia", text: "Arabic and right-to-left interfaces, and regional data-hosting requirements, are raised at the start of the project." },
+  { region: "Australia", text: "The delivery rhythm and meeting times are set around the Australian working day." },
+];
+
 /** Date shown on the legal pages: update when the text changes. */
 export const legalUpdated = "11 December 2026";
+
+/** Who the company helps, in terms of what each kind of client usually needs. Descriptions of the work, not claims about clients. */
+export const audiences: { label: string; title: string; text: string }[] = [
+  {
+    label: "Startups and founders",
+    title: "From first version to a product that scales",
+    text: "An MVP, a SaaS platform or an AI feature, built by a team that plans the build and hands over code you own.",
+  },
+  {
+    label: "Growing businesses",
+    title: "Software around how you actually work",
+    text: "Replace spreadsheets, manual hand-offs and disconnected tools with systems that fit your process and grow with it.",
+  },
+  {
+    label: "Established companies",
+    title: "Modernise, integrate and automate",
+    text: "Add AI to existing products, connect systems that do not talk to each other, and retire manual work safely.",
+  },
+];

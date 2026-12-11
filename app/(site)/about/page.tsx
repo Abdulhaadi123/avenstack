@@ -1,18 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FactsBar, GlobalDelivery, RoleList, TeamGrid } from "@/components/Company";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero, SectionHead } from "@/components/ui";
-import { company, founder } from "@/lib/company";
-import { aboutBeliefs, disciplines, principles, processStages } from "@/lib/content";
+import { company, founder, team } from "@/lib/company";
+import { aboutBeliefs, disciplines, principles } from "@/lib/content";
 import { cta } from "@/lib/nav";
 import { breadcrumbJsonLd, graph, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "About AvenstackTech",
   description:
-    "AvenstackTech is a software engineering company. Our mission, our engineering principles and how we work with businesses to build software and AI.",
+    "AvenstackTech is a software engineering company. Who we are, how our delivery teams are organised, our engineering principles and the markets we work in.",
   path: "/about",
 });
 
@@ -30,53 +31,85 @@ export default function AboutPage() {
         eyebrow="About AvenstackTech"
         title={
           <>
-            A software engineering company <em>focused on outcomes</em>
+            A software engineering company <em>built around delivery</em>
           </>
         }
         lead={company.description}
         actions={
-          <Link href={cta.team.href} className="btn btn-primary btn-lg">
-            {cta.team.label}
-            <Icon name="arrow-right" size={18} />
-          </Link>
+          <>
+            <Link href={cta.team.href} className="btn btn-primary btn-lg">
+              {cta.team.label}
+              <Icon name="arrow-right" size={18} />
+            </Link>
+            <Link href="/process" className="btn btn-secondary btn-lg">
+              How we deliver
+            </Link>
+          </>
         }
       />
 
-      {/* mission */}
+      {/* who we are */}
       <section className="section bg-paper" aria-labelledby="mission-title">
-        <div className="wrap split">
-          <SectionHead n="01" eyebrow="Our mission" id="mission-title" title={<>Technology that <em>does real work</em></>} />
-          <div data-reveal>
-            <p className="statement">
-              We help businesses move forward by building software and intelligent systems that work as hard as the people behind them.
-            </p>
-            <div className="prose">
-              <p>
-                Most businesses do not need more technology. They need the right technology, applied to the right problem, by people who
-                will say when something is not worth building.
+        <div className="wrap">
+          <div className="split">
+            <SectionHead n="01" eyebrow="Who we are" id="mission-title" title={<>Engineers who <em>run the project too</em></>} />
+            <div data-reveal>
+              <p className="statement">
+                AvenstackTech designs, builds and runs software for businesses that depend on it, from a first release to a connected platform.
               </p>
-              <p>
-                That is the standard we hold ourselves to: understand the problem first, build the smallest thing that solves it, and
-                leave you with software you can run, change and trust.
-              </p>
+              <div className="prose">
+                <p>
+                  We are a software engineering company. Our work covers custom software, AI systems, SaaS products, web and mobile
+                  applications, APIs, automation and cloud infrastructure, delivered by cross-functional teams under a single accountable
+                  engagement lead.
+                </p>
+                <p>
+                  We work with startups that need a credible first release, growing businesses that have outgrown their tools, and
+                  established companies modernising or connecting what they already run. We work remotely and internationally, in writing
+                  first, with a demo of working software every iteration.
+                </p>
+              </div>
             </div>
           </div>
+          <FactsBar className="stats-about" />
         </div>
       </section>
 
-      {/* company approach */}
-      <section className="section bg-white" aria-labelledby="approach-title">
+      {/* the team */}
+      <section className="section bg-white" aria-labelledby="team-title">
         <div className="wrap">
-          <SectionHead n="02" eyebrow="Company approach" id="approach-title" title={<>How we <em>see the work</em></>} lead="Four beliefs that shape every engagement." />
-          <ul className="approach-grid" data-stagger>
-            {aboutBeliefs.map((b, i) => (
-              <li key={b.title}>
-                <span className="approach-n">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="h3">{b.title}</h3>
-                <p>{b.text}</p>
+          <SectionHead
+            n="02"
+            eyebrow="Our team"
+            id="team-title"
+            title={<>Four disciplines, <em>one delivery team</em></>}
+            lead="A project draws on several kinds of expertise. These are the ones we bring together on every engagement, organised into the roles below."
+          />
+          <ul className="discipline-grid" data-stagger>
+            {disciplines.map((d) => (
+              <li key={d.title}>
+                <span className="discipline-icon">
+                  <Icon name={d.icon} size={26} />
+                </span>
+                <h3 className="h3">{d.title}</h3>
+                <p>{d.text}</p>
               </li>
             ))}
           </ul>
+          <div className="about-roles">
+            <h3 className="mini-label" data-reveal>
+              Roles on an engagement
+            </h3>
+            <RoleList />
+          </div>
+          {team.length ? (
+            <div className="about-roles">
+              <h3 className="mini-label" data-reveal>
+                The people
+              </h3>
+              <TeamGrid />
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -84,7 +117,7 @@ export default function AboutPage() {
       <section className="section bg-paper" aria-labelledby="philosophy-title">
         <div className="wrap split">
           <div className="split-sticky">
-            <SectionHead n="03" eyebrow="Engineering philosophy" id="philosophy-title" title={<>How we <em>build software</em></>} lead="The principles every project is run on." />
+            <SectionHead n="03" eyebrow="Engineering principles" id="philosophy-title" title={<>How we <em>build software</em></>} lead="The principles every project is run on." />
           </div>
           <ol className="principles principles-light" data-stagger>
             {principles.map((p, i) => (
@@ -100,43 +133,39 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* team capabilities */}
-      <section className="section bg-white" aria-labelledby="team-title">
+      {/* how we work with clients */}
+      <section className="section bg-white" aria-labelledby="approach-title">
         <div className="wrap">
-          <SectionHead n="04" eyebrow="Team capabilities" id="team-title" title={<>The disciplines <em>on every project</em></>} lead="A project draws on several kinds of expertise. These are the ones we bring together." />
-          <ul className="discipline-grid" data-stagger>
-            {disciplines.map((d) => (
-              <li key={d.title}>
-                <span className="discipline-icon">
-                  <Icon name={d.icon} size={26} />
-                </span>
-                <h3 className="h3">{d.title}</h3>
-                <p>{d.text}</p>
+          <SectionHead n="04" eyebrow="Working with clients" id="approach-title" title={<>How we <em>see the work</em></>} lead="Four beliefs that shape every engagement." />
+          <ul className="approach-grid" data-stagger>
+            {aboutBeliefs.map((b, i) => (
+              <li key={b.title}>
+                <span className="approach-n">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="h3">{b.title}</h3>
+                <p>{b.text}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* methodology */}
-      <section className="section bg-paper" aria-labelledby="method-title">
-        <div className="wrap">
-          <SectionHead n="05" eyebrow="Development methodology" id="method-title" title={<>Iterative, <em>transparent, tested</em></>} lead="We work in short iterations that each end in working software you can review, with six stages from discovery to improvement." />
-          <ol className="steps steps-6 steps-light" data-stagger>
-            {processStages.map((s) => (
-              <li key={s.n}>
-                <span className="steps-n">{s.n}</span>
-                <h3 className="h4">{s.title}</h3>
-                <p>{s.goal}</p>
-              </li>
-            ))}
-          </ol>
           <p className="section-foot" data-reveal>
             <Link href="/process" className="link-arrow">
-              The full process, stage by stage
+              The delivery process, governance and standards
               <Icon name="arrow-right" size={16} />
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* where we work */}
+      <section className="section bg-paper" aria-labelledby="global-title">
+        <div className="wrap">
+          <SectionHead
+            n="05"
+            eyebrow="Where we work"
+            id="global-title"
+            title={<>An international <em>delivery practice</em></>}
+            lead="We work remotely with organisations in several markets, and organise the work so that distance and time zones do not slow it down."
+          />
+          <GlobalDelivery />
         </div>
       </section>
 

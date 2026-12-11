@@ -488,6 +488,11 @@
     font-size: 0.95rem;
     line-height: 1.6;
   }
+  .footer-brand .footer-markets {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--fg-3);
+  }
   .footer-contact {
     display: grid;
     gap: 0.3rem;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
+import { GlobalDelivery, GovernanceGrid, ModelColumns, RoleList, StandardsGrid } from "@/components/Company";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { ProcessRail } from "@/components/ProcessRail";
@@ -9,26 +10,19 @@ import { cta } from "@/lib/nav";
 import { breadcrumbJsonLd, graph, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Our Process: From First Conversation to Launch",
+  title: "How We Deliver: Process, Team and Governance",
   description:
-    "How AvenstackTech delivers software: six stages from discovery to improvement, with what we do, what you receive and what we need from you at each one.",
+    "How AvenstackTech delivers software: six stages, a staffed delivery team, milestone governance, engineering standards and a way of working that suits international clients.",
   path: "/process",
 });
 
 const crumbs = [
   { name: "Home", href: "/" },
-  { name: "Process", href: "/process" },
+  { name: "How We Deliver", href: "/process" },
 ];
 
 /** The questions that are about how we work, from the shared list. */
-const processFaqs = faqs.filter((f) => /price|pricing|owns|after launch|start/i.test(f.q));
-
-const rhythm = [
-  { icon: "calendar" as const, title: "A regular rhythm", text: "Work happens in iterations of one to two weeks, each ending with a demo of working software." },
-  { icon: "message" as const, title: "Written, visible progress", text: "Decisions, progress and open questions are written down and shared, so nothing depends on a call you missed." },
-  { icon: "shield" as const, title: "Quality built in", text: "Every change is reviewed and tested automatically before it reaches you." },
-  { icon: "globe" as const, title: "Built for distance", text: "We work remotely with clients internationally, and schedule calls around your working day." },
-];
+const processFaqs = faqs.filter((f) => /price|pricing|owns|after launch|start|phase/i.test(f.q));
 
 export default function ProcessPage() {
   return (
@@ -36,13 +30,13 @@ export default function ProcessPage() {
       <JsonLd data={graph(breadcrumbJsonLd(crumbs))} />
       <PageHero
         crumbs={crumbs}
-        eyebrow="Our process"
+        eyebrow="How we deliver"
         title={
           <>
-            A clear path, <em>with something to show at every step</em>
+            A governed delivery model, <em>with something to show at every step</em>
           </>
         }
-        lead="Software projects are risky when they are opaque. Ours are built in six stages, each with a defined purpose, a tangible result and a decision for you at the end."
+        lead="Software projects are risky when they are opaque. We deliver through a staffed team, a written plan and six stages that each end in a result you can review and a decision for you to make."
         actions={
           <>
             <Link href={cta.project.href} className="btn btn-primary btn-lg">
@@ -62,29 +56,94 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="section bg-white" aria-labelledby="rhythm-title">
+      <section className="section bg-white" aria-labelledby="team-title">
+        <div className="wrap split">
+          <div className="split-sticky">
+            <SectionHead
+              n="01"
+              eyebrow="Delivery team"
+              id="team-title"
+              title={
+                <>
+                  A team staffed <em>for the work</em>
+                </>
+              }
+              lead="Every engagement has the roles it needs under one accountable lead. Team size and composition are set in the written plan at the Define stage, and change as the work does."
+            />
+          </div>
+          <RoleList />
+        </div>
+      </section>
+
+      <section className="section bg-paper" aria-labelledby="governance-title">
         <div className="wrap">
           <SectionHead
-            eyebrow="Working together"
-            id="rhythm-title"
+            n="02"
+            eyebrow="Governance"
+            id="governance-title"
             title={
               <>
-                What it is like <em>to work with us</em>
+                Plans, reports and <em>sign-off you control</em>
               </>
             }
-            lead="The practical side of how a project runs."
+            lead="Larger projects stay on course when scope, progress and change are managed in the open. This is how we run it."
           />
-          <ul className="approach-grid" data-stagger>
-            {rhythm.map((r) => (
-              <li key={r.title}>
-                <span className="approach-icon">
-                  <Icon name={r.icon} size={22} />
-                </span>
-                <h3 className="h3">{r.title}</h3>
-                <p>{r.text}</p>
-              </li>
-            ))}
-          </ul>
+          <GovernanceGrid />
+        </div>
+      </section>
+
+      <section className="section bg-white" aria-labelledby="models-title">
+        <div className="wrap">
+          <SectionHead
+            n="03"
+            eyebrow="Engagement models"
+            id="models-title"
+            title={
+              <>
+                Three ways <em>to work together</em>
+              </>
+            }
+            lead="The right model depends on how well the work is understood and how long it will run. We recommend one after discovery and put the terms in writing."
+          />
+          <ModelColumns />
+        </div>
+      </section>
+
+      <section className="section bg-paper" aria-labelledby="standards-title">
+        <div className="wrap">
+          <SectionHead
+            n="04"
+            eyebrow="Engineering standards"
+            id="standards-title"
+            title={
+              <>
+                Built to scale, <em>secure and maintainable</em>
+              </>
+            }
+            lead="The standards every engagement is built to, so the software holds up as usage, data and teams grow."
+          />
+          <StandardsGrid />
+          <p className="section-note" data-reveal>
+            Sector regulations and your customers&rsquo; security requirements are scoped at the Define stage, so the plan covers what your
+            business is held to.
+          </p>
+        </div>
+      </section>
+
+      <section className="section bg-white" aria-labelledby="global-title">
+        <div className="wrap">
+          <SectionHead
+            n="05"
+            eyebrow="Global delivery"
+            id="global-title"
+            title={
+              <>
+                Delivery that works <em>across time zones</em>
+              </>
+            }
+            lead="We work remotely with organisations internationally. The way we communicate keeps a project moving whether or not both teams are online at the same time."
+          />
+          <GlobalDelivery />
         </div>
       </section>
 
@@ -92,6 +151,7 @@ export default function ProcessPage() {
         <div className="wrap split">
           <div className="split-sticky">
             <SectionHead
+              n="06"
               eyebrow="Engineering principles"
               id="principles-title"
               title={
@@ -117,7 +177,7 @@ export default function ProcessPage() {
 
       <section className="section bg-white" aria-labelledby="pfaq-title">
         <div className="wrap split">
-          <SectionHead eyebrow="Questions" id="pfaq-title" title={<>Before <em>we start</em></>} lead="Pricing, ownership and what comes after launch." />
+          <SectionHead n="07" eyebrow="Questions" id="pfaq-title" title={<>Before <em>we start</em></>} lead="Pricing, ownership and what comes after launch." />
           <div data-reveal>
             <Faq items={processFaqs} />
           </div>

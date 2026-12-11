@@ -162,6 +162,19 @@ const paths = {
       <path d="M12 10v4.2M12 17h.01" />
     </>
   ),
+  users: (
+    <>
+      <circle cx="9" cy="8.5" r="3.25" />
+      <path d="M2.75 19.5c.4-3.2 3-5 6.25-5s5.85 1.8 6.25 5" />
+      <path d="M16 5.6a3.1 3.1 0 010 5.8M18.5 14.9c1.6.7 2.5 2.2 2.75 4.1" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5M12 14.5v2" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;

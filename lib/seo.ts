@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, phoneHref } from "./company";
+import { company, markets, phoneHref } from "./company";
 
 export const siteName = company.name;
 
@@ -82,6 +82,7 @@ export function organizationJsonLd() {
     logo: `${siteUrl}/brand/avenstack-mark.png`,
     description: company.description,
     slogan: company.positioning,
+    areaServed: markets.map((name) => ({ "@type": "Country", name })),
     ...(company.email ? { email: company.email } : {}),
     ...(company.phone ? { telephone: company.phone } : {}),
     ...(company.location ? { address: { "@type": "PostalAddress", addressLocality: company.location } } : {}),

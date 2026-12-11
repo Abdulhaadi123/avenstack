@@ -36,6 +36,7 @@ details.
 | `LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_SECRET` | Also (or instead) post each inquiry as JSON to a CRM, Zapier, Slack or your own endpoint. The secret is sent as a bearer token. |
 | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_COMPANY_LOCATION` | Public contact details, shown in the footer, on the contact page and in structured data. |
 | `NEXT_PUBLIC_BOOKING_URL` | A scheduling link (Calendly, Cal.com). When set, "Book a Discovery Call" opens it; otherwise it opens the form in discovery-call mode. |
+| `NEXT_PUBLIC_FOUNDED_YEAR`, `NEXT_PUBLIC_TEAM_SIZE`, `NEXT_PUBLIC_PROJECTS_DELIVERED`, `NEXT_PUBLIC_COUNTRIES_SERVED` | Company figures for the home and About pages. Each appears only when set (a year must be four digits; the others are short text such as `25+`). Fill in only what you can confirm. |
 | `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_GITHUB_URL`, `NEXT_PUBLIC_X_URL` | Social profiles. |
 | `NEXT_PUBLIC_LEGAL_NAME`, `NEXT_PUBLIC_GOVERNING_LAW` | Used by the Privacy Policy and Terms. |
 | `TRUSTED_IP_HEADER` | The header your host sets with the visitor's address (for example `cf-connecting-ip`), used by the form's rate limit. |
@@ -58,24 +59,27 @@ validation and HTML escaping of everything that goes into an email.
 | Navigation and the standard calls to action | `lib/nav.ts` |
 | Principles, industries, process stages, technology, home page FAQ | `lib/content.ts` |
 | Featured projects, the project library and the published apps | `lib/work.ts` |
+| Who we help (the audience strip in the home page's clients section) | `audiences` in `lib/content.ts` |
+| Delivery roles, governance, engagement models, engineering standards, global delivery, the trust bar | `deliveryRoles`, `governance`, `engagementModels`, `standards`, `globalPractices`, `marketNotes`, `trustPoints` in `lib/content.ts` |
+| Team members, named clients, client quotes, markets, company figures | `team`, `clients`, `testimonials`, `markets`, `facts` in `lib/company.ts`. The team, the "Trusted by" strip and the quotes are empty on purpose and stay hidden until real, approved entries are added. |
 | Page-level metadata, structured data | `lib/seo.ts` |
 | Inquiry fields and options | `lib/inquiry.ts` |
 
 ### Adding or changing work
 
-Everything on the Work page comes from `lib/work.ts`. Add an object to `caseStudies`, `library` or `apps` and place the
+Everything on the Work page, the home page's three selected projects and the mobile-apps carousel on the Mobile Application Development service page comes from `lib/work.ts` (the first three entries of `caseStudies` appear on the home page). Add an object to `caseStudies`, `library` or `apps` and place the
 screenshot in `public/work/`, `public/library/` or `public/projects/`. Show only what you can stand behind: describe what was
 built, and add results only when the client has confirmed them. Projects that carry no public link belong in `library`.
 
 ## The 3D device scene
 
-The home page's hero shows a laptop, a tablet and a phone on a glossy floor, with real project screenshots on the screens.
+The home page's "Delivered products" section shows a laptop, a tablet and a phone on a glossy floor, with real project screenshots on the screens.
 It is plain WebGL 2 (no three.js) in `scene3d/device-scene.ts`, wrapped by `components/DeviceShowcase.tsx`.
 
 - The screens are listed in `showcase` in `lib/work.ts`.
 - `public/devices-poster.webp` is a render of the same scene. Every visitor sees it first (nothing to wait for, no layout
   shift); it is also the whole picture for visitors who do not get the live scene.
-- The live scene is loaded only when the hero is about to be seen, and only where it suits the visitor: not under
+- The live scene is loaded only when its section is about to be seen, and only where it suits the visitor: not under
   `prefers-reduced-motion`, Save-Data or a slow connection, and not on weak devices or without WebGL 2. It draws only while on
   screen and pauses in a background tab.
 - After changing the screenshots or the scene, regenerate the poster. It needs a dev server and Playwright (not a dependency
@@ -87,7 +91,7 @@ It is plain WebGL 2 (no three.js) in `scene3d/device-scene.ts`, wrapped by `comp
 - Semantic landmarks, one `<h1>` per page, skip link, visible focus, keyboard-operable menus, carousels and dialog; the
   project dialog is a native `<dialog>`. axe-core (WCAG 2.0/2.1 A and AA) reports no violations on any page.
 - Motion respects `prefers-reduced-motion`; the 3D scene is replaced by its poster.
-- Images use `next/image` (responsive sizes, modern formats); the hero poster is preloaded; fonts are self-hosted.
+- Images use `next/image` (responsive sizes, modern formats); the 3D scene's poster is lazy-loaded; fonts are self-hosted.
 - Security headers are set in `next.config.ts`; `/api` responses are `no-store` and `noindex`.
 
 ## Before launch

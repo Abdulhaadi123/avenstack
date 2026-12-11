@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, phoneHref } from "@/lib/company";
+import { company, markets, phoneHref } from "@/lib/company";
 import { footerNav } from "@/lib/nav";
 import { services } from "@/lib/services";
 import { Logo } from "./Logo";
@@ -20,6 +20,7 @@ export function Footer() {
             <Logo />
           </Link>
           <p>{company.positioning}</p>
+          <p className="footer-markets">Delivering software for organisations in {markets.slice(0, -1).join(", ")} and {markets[markets.length - 1]}.</p>
           {company.email || company.phone || company.location ? (
             <address className="footer-contact">
               {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}

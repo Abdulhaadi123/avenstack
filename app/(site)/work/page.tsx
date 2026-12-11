@@ -3,7 +3,6 @@ import { CaseStudyRow } from "@/components/CaseStudies";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { MobileApps } from "@/components/MobileApps";
 import { ProjectLibrary } from "@/components/ProjectLibrary";
 import { PageHero, SectionHead } from "@/components/ui";
 import { cta } from "@/lib/nav";
@@ -11,7 +10,7 @@ import { breadcrumbJsonLd, graph, pageMeta } from "@/lib/seo";
 import { caseStudies, library } from "@/lib/work";
 
 export const metadata = pageMeta({
-  title: "Our Work: Software, AI Platforms and Mobile Apps",
+  title: "Client Work: Software, AI Platforms and Mobile Apps",
   description:
     "Products in production: AI clinical documentation, sales coaching, voice AI and more, plus further platforms and published mobile apps. See what we built.",
   path: "/work",
@@ -28,13 +27,13 @@ export default function WorkPage() {
       <JsonLd data={graph(breadcrumbJsonLd(crumbs))} />
       <PageHero
         crumbs={crumbs}
-        eyebrow="Work"
+        eyebrow="Client work"
         title={
           <>
-            Products in production, <em>built for real clients</em>
+            Software in production, <em>delivered for clients</em>
           </>
         }
-        lead="A selection of live work across healthcare, sales training, voice AI, collectibles and construction, plus further AI platforms and published mobile apps."
+        lead="A selection of live engagements across healthcare, sales technology, voice AI, collectibles and construction, plus further AI platforms and mobile apps."
         actions={
           <Link href={cta.project.href} className="btn btn-primary btn-lg">
             {cta.project.label}
@@ -81,23 +80,6 @@ export default function WorkPage() {
             <ProjectLibrary />
           </div>
         </div>
-      </section>
-
-      <section className="section bg-paper section-flush-bottom" id="apps" aria-labelledby="apps-title">
-        <div className="wrap">
-          <SectionHead
-            n="03"
-            eyebrow="Mobile"
-            id="apps-title"
-            title={
-              <>
-                Apps published on <em>the stores</em>
-              </>
-            }
-            lead="iOS and Android apps with a public store listing, from AI assistants and story generators to HR, business and consumer apps."
-          />
-        </div>
-        <MobileApps />
       </section>
 
       <CtaBand
