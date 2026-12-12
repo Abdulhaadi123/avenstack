@@ -15,3 +15,6 @@ next-env.d.ts
 npm-debug.log*
 .vercel/
 .claude/
+
+# python bytecode from scripts/build-brand.py
+__pycache__/
