@@ -266,7 +266,7 @@
   .industry-list a:hover {
     border-color: var(--accent-text);
     transform: translateY(-2px);
-    box-shadow: 0 16px 28px -22px rgba(10, 14, 23, 0.5);
+    box-shadow: 0 16px 28px -22px rgba(10, 24, 48, 0.5);
   }
   .industry-icon {
     display: grid;

@@ -6,18 +6,17 @@ import { company } from "./company";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const INK = "#0a0e17";
-const ACCENT = "#ff6a2b";
-const LIGHT = "#f4f2ec";
-const MUTED = "#b9bfcc";
+const INK = "#0b1f3d";
+const ACCENT = "#9db8de";
+const LIGHT = "#f3f6fc";
+const MUTED = "#b6c3dc";
 
 /** The mark, drawn for the image renderer (explicit colours: it does not read CSS). The shapes are shared with components/Logo.tsx. */
-function Mark({ size }: { size: number }) {
+function Mark({ height }: { height: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48">
-      <path d={MARK.tile} fill={MARK.ember} />
-      <path d={MARK.a} fill={MARK.white} fillRule="evenodd" />
-      <path d={MARK.s} fill={MARK.ink} />
+    <svg width={(height * MARK.width) / MARK.height} height={height} viewBox={`0 0 ${MARK.width} ${MARK.height}`}>
+      <path d={MARK.a} fill={LIGHT} fillRule="evenodd" />
+      <path d={MARK.s} fill={MARK.sky} />
     </svg>
   );
 }
@@ -46,7 +45,7 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <Mark size={60} />
+          <Mark height={58} />
           <div style={{ display: "flex", fontSize: 36, letterSpacing: -0.7 }}>
             <span style={{ fontWeight: 600 }}>Avenstack</span>
             <span style={{ fontWeight: 400, color: MUTED, marginLeft: -6 }}>Tech</span>

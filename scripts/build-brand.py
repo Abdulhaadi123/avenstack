@@ -2,17 +2,16 @@
 """
 Builds the AvenstackTech logo files in public/brand/ as SVG.
 
-The mark is the company's initials: a white "A" beside an ink "S", drawn with one stroke weight on an ember tile. Every
-shape is a plain outline (no strokes, no masks), so the files open cleanly in any design tool and a print shop can use
-them. The wordmark is set in Geist (app/fonts) and converted to outlines, so the files render identically everywhere
-without the font installed.
+The mark is the company's initials, one letter holding the other: a navy "A" with a steel-blue "S" sitting across it, and a
+thin clear gap where they cross. It has no background. Every shape is a plain outline (the gap is cut out geometrically,
+not masked), so the files open cleanly in any design tool and a print shop can use them. The wordmark is set in Geist
+(app/fonts) and converted to outlines, so the files render identically everywhere without the font installed.
 
-    pip install fonttools uharfbuzz
+    pip install fonttools uharfbuzz shapely
     python3 scripts/build-brand.py
     node scripts/render-brand.mjs      # PNGs, the favicon and the app icon
 
-The same geometry is written to lib/brand-mark.ts, which components/Logo.tsx and lib/og.tsx import: nothing to mirror by
-hand any more.
+The same geometry is written to lib/brand-mark.ts, which components/Logo.tsx and lib/og.tsx import: nothing to copy by hand.
 """
 import math
 import os
@@ -22,93 +21,86 @@ import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+from shapely.affinity import translate
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "app", "fonts")
 OUT = os.path.join(ROOT, "public", "brand")
 
 # palette (matches app/styles/tokens.css)
-INK, PAPER_TEXT, MUTED_ON_LIGHT = "#0a0e17", "#0f1623", "#667085"
-ON_DARK, MUTED_ON_DARK = "#f4f2ec", "#9aa3b5"
-EMBER = "#ff6a2b"
+NAVY, STEEL, SKY = "#10294d", "#5f87bd", "#9db8de"
+INK, TEXT, MUTED_ON_LIGHT = "#0b1f3d", "#0d1a33", "#5a6882"
+ON_DARK, MUTED_ON_DARK = "#f3f6fc", "#9fb0cc"
 
-# ---- the mark: "AS" on a tile -------------------------------------------------------------------------------------
-# Letter geometry in its own units (the letters are 27 high). A is a flat-topped triangle with a counter and a crossbar;
-# S is two stacked circular arcs of the same stroke weight, the top bowl a little smaller than the bottom one.
-LH = 27.0
-A_CX, A_W0, A_WB, A_TL, A_CB0, A_CB1 = 10.5, 2.3, 11.0, 5.2, 18.4, 23.0
-SW, S_R1, S_R2, S_CX, S_A0, S_A1 = 4.8, 5.2, 5.9, 30.8, -22.0, 158.0
-LETTERS_CENTRE_X = (A_CX - A_WB + S_CX + S_R2 + SW / 2) / 2  # the letters' bounding box is centred on the tile
+# ---- the mark ------------------------------------------------------------------------------------------------------
+# The A is an open chevron (flat apex, two heavy legs); the S, two stacked circular arcs of one stroke weight, sits across
+# its lower half. The A is cut back from the S by GAP so the two never touch.
+A_H, A_W0, A_WB, A_TL = 44.0, 4.2, 21.0, 11.0
+S_H, S_SW, S_Y, S_A0, S_A1, GAP = 28.0, 4.2, 16.0, -22.0, 158.0, 1.6
 
 
-def _f(v):
-    return f"{v:.2f}".rstrip("0").rstrip(".")
+def _a_poly():
+    tip = A_H * (A_TL - A_W0) / (A_WB - A_W0)
+    return Polygon([(-A_W0, 0), (A_W0, 0), (A_WB, A_H), (A_WB - A_TL, A_H), (0, tip), (-A_WB + A_TL, A_H), (-A_WB, A_H)])
 
 
-def geometry(size=48.0, scale=0.94, radius=10.5):
-    """Path data for the tile, the A and the S on a size x size canvas. The A path carries its own counter (even-odd)."""
-    tx = size / 2 - LETTERS_CENTRE_X * scale
-    ty = size / 2 - LH / 2 * scale
-    T = lambda x, y: (tx + x * scale, ty + y * scale)
-    pt = lambda x, y: "{} {}".format(*map(_f, T(x, y)))
+def _s_poly(n=72):
+    r_total = (S_H - 2 * S_SW) / 2  # the two circles' radii add up to this
+    r1 = r_total * 0.47  # the top bowl a little smaller than the bottom one
+    r2 = r_total - r1
+    ro1, ri1, ro2, ri2 = r1 + S_SW / 2, r1 - S_SW / 2, r2 + S_SW / 2, r2 - S_SW / 2
+    c1, c2 = (0.0, ro1), (0.0, ro1 + r1 + r2)
 
-    # the A: silhouette, then its counter
-    def hw(y):
-        return A_W0 + (y / LH) * (A_WB - A_W0)
+    def arc(c, r, d0, d1):
+        return [
+            (c[0] + r * math.cos(math.radians(d0 + (d1 - d0) * i / n)), c[1] + r * math.sin(math.radians(d0 + (d1 - d0) * i / n)))
+            for i in range(n + 1)
+        ]
 
-    inner = lambda y: hw(y) - A_TL
-    tip = LH * (A_TL - A_W0) / (A_WB - A_W0)
-    a = (
-        f"M{pt(A_CX - A_W0, 0)}L{pt(A_CX + A_W0, 0)}L{pt(A_CX + A_WB, LH)}L{pt(A_CX + A_WB - A_TL, LH)}"
-        f"L{pt(A_CX + inner(A_CB1), A_CB1)}L{pt(A_CX - inner(A_CB1), A_CB1)}L{pt(A_CX - A_WB + A_TL, LH)}L{pt(A_CX - A_WB, LH)}Z"
-        f"M{pt(A_CX, tip)}L{pt(A_CX + inner(A_CB0), A_CB0)}L{pt(A_CX - inner(A_CB0), A_CB0)}Z"
-    )
-
-    # the S: the outline of a stroke that runs round the top circle, through the middle and round the bottom circle
-    ro1, ri1, ro2, ri2 = S_R1 + SW / 2, S_R1 - SW / 2, S_R2 + SW / 2, S_R2 - SW / 2
-    c1 = (S_CX, ro1)
-    c2 = (S_CX, ro1 + S_R1 + S_R2)
-    on = lambda c, r, deg: (c[0] + r * math.cos(math.radians(deg)), c[1] + r * math.sin(math.radians(deg)))
-    arc = lambda r, sweep, to: f"A{_f(r * scale)} {_f(r * scale)} 0 1 {sweep} {pt(*to)}"
-    s = (
-        f"M{pt(*on(c1, ro1, S_A0))}"
-        f"{arc(ro1, 0, (S_CX, c1[1] + ro1))}"  # outer edge of the top bowl, down to the middle
-        f"{arc(ri2, 1, on(c2, ri2, S_A1))}"  # inner edge of the bottom bowl, round to its end
-        f"L{pt(*on(c2, ro2, S_A1))}"
-        f"{arc(ro2, 0, (S_CX, c2[1] - ro2))}"  # back along the outer edge of the bottom bowl
-        f"{arc(ri1, 1, on(c1, ri1, S_A0))}Z"  # and along the inner edge of the top bowl to the start
-    )
-
-    r = radius
-    if r > 0:
-        tile = (
-            f"M{_f(r)} 0H{_f(size - r)}A{_f(r)} {_f(r)} 0 0 1 {_f(size)} {_f(r)}V{_f(size - r)}A{_f(r)} {_f(r)} 0 0 1 "
-            f"{_f(size - r)} {_f(size)}H{_f(r)}A{_f(r)} {_f(r)} 0 0 1 0 {_f(size - r)}V{_f(r)}A{_f(r)} {_f(r)} 0 0 1 {_f(r)} 0Z"
-        )
-    else:
-        tile = f"M0 0H{_f(size)}V{_f(size)}H0Z"
-    return {"tile": tile, "a": a, "s": s}
+    pts = arc(c1, ro1, S_A0, -270) + arc(c2, ri2, -90, S_A1) + arc(c2, ro2, S_A1, -90) + arc(c1, ri1, 90, S_A0 + 360)
+    return Polygon(pts).buffer(0)
 
 
-def mark_shapes(variant="ember", mono=None, size=48.0, scale=0.94, radius=10.5):
-    """The mark as SVG elements. variant 'ember': white A and ink S on an ember tile; 'ink': white A and ember S on an ink tile.
-    With `mono` (a colour) it is one flat shape with the letters knocked out of the tile."""
-    g = geometry(size, scale, radius)
-    if mono:
-        return f'<path d="{g["tile"]}{g["a"]}{g["s"]}" fill="{mono}" fill-rule="evenodd"/>'
-    tile, a, s = (EMBER, "#ffffff", INK) if variant == "ember" else (INK, "#ffffff", EMBER)
+def _build():
+    a, s = _a_poly(), translate(_s_poly(), 0, S_Y)
+    a = a.difference(s.buffer(GAP, join_style=2, mitre_limit=2))
+    minx, miny, maxx, maxy = unary_union([a, s]).bounds
+    a, s = translate(a, -minx, -miny), translate(s, -minx, -miny)
+    return a, s, maxx - minx, maxy - miny
+
+
+A_SHAPE, S_SHAPE, MARK_W, MARK_H = _build()
+
+
+def _d(poly):
+    polys = [poly] if poly.geom_type == "Polygon" else list(poly.geoms)
+    out = ""
+    for p in polys:
+        for ring in [p.exterior] + list(p.interiors):
+            pts = list(ring.coords)[:-1]
+            out += "M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in pts) + "Z"
+    return out
+
+
+A_D, S_D = _d(A_SHAPE), _d(S_SHAPE)
+
+
+def mark_group(a_fill, s_fill, k=1.0, x=0.0, y=0.0):
+    """The mark at scale k with its top-left corner at (x, y). With a single colour for both, it is one flat shape."""
     return (
-        f'<path d="{g["tile"]}" fill="{tile}"/><path d="{g["a"]}" fill="{a}" fill-rule="evenodd"/><path d="{g["s"]}" fill="{s}"/>'
+        f'<g transform="translate({x:.2f} {y:.2f}) scale({k:.4f})"><path d="{A_D}" fill="{a_fill}" fill-rule="evenodd"/>'
+        f'<path d="{S_D}" fill="{s_fill}"/></g>'
     )
 
 
 def brand_mark_ts():
-    g = geometry()
     return (
-        "// Generated by scripts/build-brand.py: do not edit by hand. The AvenstackTech mark on a 48 x 48 canvas.\n"
+        "// Generated by scripts/build-brand.py: do not edit by hand. The AvenstackTech mark: its two shapes and its size.\n"
         "export const MARK = {\n"
-        f'  tile: "{g["tile"]}",\n  a: "{g["a"]}",\n  s: "{g["s"]}",\n'
-        f'  ember: "{EMBER}",\n  ink: "{INK}",\n  white: "#ffffff",\n'
+        f'  a: "{A_D}",\n  s: "{S_D}",\n  width: {MARK_W:.2f},\n  height: {MARK_H:.2f},\n'
+        f'  navy: "{NAVY}",\n  steel: "{STEEL}",\n  sky: "{SKY}",\n'
         "} as const;\n"
     )
 
@@ -147,60 +139,51 @@ def wordmark(x0, baseline, size, main, muted):
     return f'<path d="{d1}" fill="{main}"/><path d="{d2}" fill="{muted}"/>', w1 + w2
 
 
-def logo_svg(main, muted, variant="ember", mono=None):
-    size = 31.0
-    gap = 12.0
+def logo_svg(main, muted, a_fill, s_fill):
+    size, gap, mark_h = 31.0, 12.0, 46.0
+    k = mark_h / MARK_H
+    mark_w = MARK_W * k
     # centre the capital-height band of the wordmark on the mark's centre line (y = 24)
-    cap = 0.71 * size
-    baseline = 24.0 + cap / 2
-    wm, width = wordmark(48.0 + gap, baseline, size, main, muted)
-    total = 48.0 + gap + width
+    baseline = 24.0 + 0.71 * size / 2
+    wm, width = wordmark(mark_w + gap, baseline, size, main, muted)
+    total = mark_w + gap + width
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total:.1f} 48" width="{total * 4:.0f}" height="192" role="img" '
-        f'aria-label="AvenstackTech">{mark_shapes(variant, mono)}{wm}</svg>\n'
+        f'aria-label="AvenstackTech">{mark_group(a_fill, s_fill, k, 0, 1)}{wm}</svg>\n'
     )
 
 
-def stacked_svg(main, muted, variant="ember", mono=None):
+def stacked_svg(main, muted, a_fill, s_fill):
     """The mark centred above the wordmark: for avatars, covers and anywhere a tall space is available."""
-    size = 31.0
-    k = 1.9  # the mark is drawn larger here, so it keeps its presence above the wide wordmark
+    size, mark_h = 31.0, 88.0  # the mark is drawn larger here, so it keeps its presence above the wide wordmark
+    k = mark_h / MARK_H
     _, width = wordmark(0.0, 0.0, size, main, muted)
     pad = 6.0
     total_w = width + pad * 2
-    mark_h = 48.0 * k
-    mark_x = (total_w - 48.0 * k) / 2
-    baseline = mark_h + 10.0 + 0.71 * size
+    baseline = mark_h + 12.0 + 0.71 * size
     wm, _ = wordmark(pad, baseline, size, main, muted)
     height = baseline + 7.0  # leaves room for the descenders
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w:.1f} {height:.1f}" width="{total_w * 4:.0f}" '
-        f'height="{height * 4:.0f}" role="img" aria-label="AvenstackTech"><g transform="translate({mark_x:.2f} 0) scale({k})">'
-        f"{mark_shapes(variant, mono)}</g>{wm}</svg>\n"
+        f'height="{height * 4:.0f}" role="img" aria-label="AvenstackTech">'
+        f"{mark_group(a_fill, s_fill, k, (total_w - MARK_W * k) / 2, 0)}{wm}</svg>\n"
     )
 
 
-def mark_svg(variant="ember"):
+def mark_svg(a_fill, s_fill):
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="192" height="192" role="img" '
-        f'aria-label="AvenstackTech">{mark_shapes(variant)}</svg>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {MARK_W:.2f} {MARK_H:.2f}" width="{MARK_W * 4:.0f}" '
+        f'height="{MARK_H * 4:.0f}" role="img" aria-label="AvenstackTech"><path d="{A_D}" fill="{a_fill}" fill-rule="evenodd"/>'
+        f'<path d="{S_D}" fill="{s_fill}"/></svg>\n'
     )
 
 
-def avatar_svg():
-    """A full-bleed ember square with the letters a little smaller: for social avatars (which crop to a circle) and the iOS icon."""
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="192" height="192" role="img" '
-        f'aria-label="AvenstackTech">{mark_shapes("ember", size=48.0, scale=0.84, radius=0)}</svg>\n'
-    )
-
-
-def icon_svg():
-    """The favicon: the mark on a 64 canvas, with the letters drawn larger so they stay legible at 16 px."""
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        f"{mark_shapes('ember', size=64.0, scale=1.38, radius=14)}</svg>\n"
-    )
+def tile_svg(size, mark_h, radius, view=None):
+    """The mark, light, on a navy square (rounded when radius > 0): for avatars, the favicon and the app icon, which need a ground."""
+    k = mark_h / MARK_H
+    rect = f'<rect width="{size}" height="{size}" rx="{radius}" fill="{NAVY}"/>'
+    g = mark_group("#ffffff", SKY, k, (size - MARK_W * k) / 2, (size - mark_h) / 2)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}"{view or ""}>{rect}{g}</svg>\n'
 
 
 def write(name, content, folder=OUT):
@@ -211,19 +194,19 @@ def write(name, content, folder=OUT):
 
 
 if __name__ == "__main__":
-    # full colour on light backgrounds, and reversed (light wordmark) on dark ones: the ember tile works on both
-    write("avenstack-logo.svg", logo_svg(PAPER_TEXT, MUTED_ON_LIGHT))
-    write("avenstack-logo-reversed.svg", logo_svg(ON_DARK, MUTED_ON_DARK))
-    # one-colour versions for print, embossing, stamps and watermarks (the letters are knocked out of the tile)
-    write("avenstack-logo-black.svg", logo_svg("#000000", "#000000", mono="#000000"))
-    write("avenstack-logo-white.svg", logo_svg("#ffffff", "#ffffff", mono="#ffffff"))
-    write("avenstack-logo-stacked.svg", stacked_svg(PAPER_TEXT, MUTED_ON_LIGHT))
-    write("avenstack-logo-stacked-reversed.svg", stacked_svg(ON_DARK, MUTED_ON_DARK))
-    # the mark on its own: ember tile, and an ink tile for places where ember would clash (an orange background)
-    write("avenstack-mark.svg", mark_svg("ember"))
-    write("avenstack-mark-ink.svg", mark_svg("ink"))
-    write("avenstack-avatar.svg", avatar_svg())
+    # full colour on light backgrounds, and reversed on dark ones
+    write("avenstack-logo.svg", logo_svg(TEXT, MUTED_ON_LIGHT, NAVY, STEEL))
+    write("avenstack-logo-reversed.svg", logo_svg(ON_DARK, MUTED_ON_DARK, "#ffffff", SKY))
+    # one-colour versions for print, embossing, stamps and watermarks (the gap between the letters stays)
+    write("avenstack-logo-black.svg", logo_svg("#000000", "#000000", "#000000", "#000000"))
+    write("avenstack-logo-white.svg", logo_svg("#ffffff", "#ffffff", "#ffffff", "#ffffff"))
+    write("avenstack-logo-stacked.svg", stacked_svg(TEXT, MUTED_ON_LIGHT, NAVY, STEEL))
+    write("avenstack-logo-stacked-reversed.svg", stacked_svg(ON_DARK, MUTED_ON_DARK, "#ffffff", SKY))
+    # the mark on its own, and a navy square for social profiles
+    write("avenstack-mark.svg", mark_svg(NAVY, STEEL))
+    write("avenstack-mark-reversed.svg", mark_svg("#ffffff", SKY))
+    write("avenstack-avatar.svg", tile_svg(48, 30, 0, ' width="192" height="192" role="img" aria-label="AvenstackTech"'))
     # the favicon (Next.js serves app/icon.svg) and the shared geometry for the site
-    write("icon.svg", icon_svg(), os.path.join(ROOT, "app"))
+    write("icon.svg", tile_svg(64, 42, 14), os.path.join(ROOT, "app"))
     write("brand-mark.ts", brand_mark_ts(), os.path.join(ROOT, "lib"))
     sys.exit(0)

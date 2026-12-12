@@ -38,7 +38,7 @@ const jobs = [
   ["avenstack-logo-stacked.svg", "avenstack-logo-stacked.png", 1000],
   ["avenstack-logo-stacked-reversed.svg", "avenstack-logo-stacked-reversed.png", 1000],
   ["avenstack-mark.svg", "avenstack-mark-1024.png", 1024],
-  ["avenstack-mark-ink.svg", "avenstack-mark-ink-1024.png", 1024],
+  ["avenstack-mark-reversed.svg", "avenstack-mark-reversed-1024.png", 1024],
   ["avenstack-avatar.svg", "avenstack-avatar-1024.png", 1024],
 ];
 for (const [svgName, pngName, w] of jobs) {
@@ -50,14 +50,14 @@ for (const [svgName, pngName, w] of jobs) {
   console.log("public/brand/" + pngName, `${w}x${h}`);
 }
 
-// the full-bleed ember square: 512 px for structured data, 180 px for iOS (which rounds the corners itself)
+// the full-bleed navy square: 512 px for structured data, 180 px for iOS (which rounds the corners itself)
 const avatar = await readFile(brand("avenstack-avatar.svg"), "utf8");
 for (const [file, size] of [
   [brand("avenstack-mark.png"), 512],
   [new URL("../app/apple-icon.png", import.meta.url).pathname, 180],
 ]) {
   const png = await render(sized(avatar, size, size), size, size);
-  await sharp(png).flatten({ background: "#ff6a2b" }).png({ compressionLevel: 9 }).toFile(file);
+  await sharp(png).flatten({ background: "#10294d" }).png({ compressionLevel: 9 }).toFile(file);
   console.log(file.replace(new URL("..", import.meta.url).pathname, ""), `${size}x${size}`);
 }
 

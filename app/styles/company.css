@@ -5,7 +5,7 @@
     padding: clamp(1.25rem, 2.4vw, 1.75rem);
     border: 1px solid var(--ink-4);
     border-radius: var(--radius-lg);
-    box-shadow: 0 40px 70px -48px rgba(10, 14, 23, 0.7);
+    box-shadow: 0 40px 70px -48px rgba(10, 24, 48, 0.7);
   }
   .capability-head {
     padding-bottom: 1rem;

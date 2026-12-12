@@ -34,7 +34,7 @@
   }
   ::selection {
     background: var(--accent);
-    color: var(--ink);
+    color: var(--on-accent);
   }
   img,
   svg {
@@ -189,7 +189,7 @@
     padding: 0.75rem 1.1rem;
     border-radius: var(--radius);
     background: var(--accent);
-    color: var(--ink);
+    color: var(--on-accent);
     font-weight: 600;
     transition: top 0.2s var(--ease);
   }

@@ -12,8 +12,8 @@
     gap: 0.55rem;
   }
   .logo-mark {
-    width: 2rem;
-    height: 2rem;
+    height: 2.2rem;
+    width: auto;
     flex: none;
   }
   .logo-word {
@@ -193,7 +193,7 @@
     background: var(--white);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 30px 60px -34px rgba(15, 22, 35, 0.28);
+    box-shadow: 0 30px 60px -34px rgba(13, 26, 51, 0.28);
   }
   @media (min-width: 62rem) {
     .mega:not([hidden]) {
@@ -504,7 +504,7 @@
   .footer-social a {
     color: var(--on-dark);
     text-decoration: underline;
-    text-decoration-color: rgba(244, 242, 236, 0.3);
+    text-decoration-color: rgba(243, 246, 252, 0.3);
     text-underline-offset: 0.2em;
     transition: text-decoration-color 0.2s, color 0.2s;
   }

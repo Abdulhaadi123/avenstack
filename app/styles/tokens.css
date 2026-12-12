@@ -2,26 +2,35 @@
 @layer base {
   :root {
     /* palette */
-    --ink: #0a0e17;
-    --ink-2: #0f1522;
-    --ink-3: #161e2f;
-    --ink-4: #212b40;
-    --paper: #f5f6f8;
-    --paper-2: #eceef2;
+    /* White is the main colour. Deep navy carries buttons and the dark bands; one steel blue carries emphasis. On a dark band
+       the steel becomes a lighter "sky" so it stays readable. Nothing is brighter than that: the palette is meant to be calm. */
+    --ink: #0b1f3d; /* deep navy */
+    --ink-2: #102a4f;
+    --ink-3: #173560;
+    --ink-4: #23467a;
+    --paper: #f3f6fa;
+    --paper-2: #e8eef6;
     --white: #ffffff;
-    --line: #e1e4ea;
-    --line-2: #eceef2;
-    --text: #0f1623;
-    --text-2: #414a5b;
-    --text-3: #667085;
-    --on-dark: #f4f2ec;
-    --on-dark-2: #b9bfcc;
-    --on-dark-3: #8c94a6;
-    --dark-rule: rgba(244, 242, 236, 0.13);
-    --accent: #ff6a2b; /* "ember": the one accent */
-    --accent-hover: #ff8147;
-    --accent-strong: #e4561d; /* large text on light surfaces */
-    --accent-ink: #c2410c; /* small text on light surfaces */
+    --line: #dbe3ee;
+    --line-2: #e8eef6;
+    --text: #0d1a33;
+    --text-2: #3f4e69;
+    --text-3: #5a6882;
+    --on-dark: #f3f6fc;
+    --on-dark-2: #b6c3dc;
+    --on-dark-3: #8b9bb9;
+    --dark-rule: rgba(243, 246, 252, 0.13);
+    --sky: #9db8de; /* the accent on dark bands */
+    --sky-hover: #c3d4ec;
+    --navy: #10294d; /* the logo's A and the buttons */
+    --steel: #5f87bd; /* the logo's S */
+    --accent: #2f5f9f; /* steel blue: the one accent on light surfaces */
+    --accent-hover: #4a79b8;
+    --accent-strong: #2f5f9f; /* large text on light surfaces */
+    --accent-ink: #264f87; /* small text on light surfaces */
+    --on-accent: #ffffff; /* text on an accent fill (on dark bands: the ink on sky) */
+    --logo-a: var(--navy);
+    --logo-s: var(--steel);
     --danger: #b42318;
     --field-border: #8b92a1;
 
@@ -51,12 +60,12 @@
     --accent-display: var(--accent);
     --heading-soft: var(--text-3); /* the second tone of a two-tone heading */
     --focus: var(--accent-ink);
-    --btn-bg: var(--ink);
+    --btn-bg: var(--navy);
     --btn-fg: #ffffff;
     --btn-hover-bg: var(--accent);
-    --btn-hover-fg: var(--ink);
-    --btn-icon: var(--accent);
-    --grid-line: rgba(15, 22, 35, 0.05);
+    --btn-hover-fg: #ffffff;
+    --btn-icon: var(--sky);
+    --grid-line: rgba(13, 26, 51, 0.05);
   }
 
   @media (min-width: 62rem) {
@@ -87,12 +96,12 @@
     --accent-display: var(--accent);
     --heading-soft: var(--text-3);
     --focus: var(--accent-ink);
-    --btn-bg: var(--ink);
+    --btn-bg: var(--navy);
     --btn-fg: #ffffff;
     --btn-hover-bg: var(--accent);
-    --btn-hover-fg: var(--ink);
-    --btn-icon: var(--accent);
-    --grid-line: rgba(15, 22, 35, 0.05);
+    --btn-hover-fg: #ffffff;
+    --btn-icon: var(--sky);
+    --grid-line: rgba(13, 26, 51, 0.05);
   }
   /* the one dark band: the closing call to action and the footer */
   .bg-ink {
@@ -103,16 +112,21 @@
     --rule: var(--dark-rule);
     --card: var(--ink-2);
     --card-2: var(--ink-3);
-    --accent-text: var(--accent);
-    --accent-display: var(--accent);
+    --accent: var(--sky); /* the blue would sink into the navy: use the lighter sky */
+    --accent-hover: var(--sky-hover);
+    --accent-text: var(--sky);
+    --accent-display: var(--sky);
+    --on-accent: var(--ink);
+    --logo-a: var(--on-dark);
+    --logo-s: var(--sky);
     --heading-soft: var(--on-dark-3);
-    --focus: var(--accent);
-    --btn-bg: var(--accent);
+    --focus: var(--sky);
+    --btn-bg: var(--sky);
     --btn-fg: var(--ink);
-    --btn-hover-bg: var(--accent-hover);
+    --btn-hover-bg: var(--sky-hover);
     --btn-hover-fg: var(--ink);
     --btn-icon: var(--ink);
-    --grid-line: rgba(244, 242, 236, 0.045);
+    --grid-line: rgba(243, 246, 252, 0.045);
   }
   .bg-paper,
   .bg-white,

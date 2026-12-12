@@ -8,12 +8,12 @@ import { budgetOptions, intentByKey, labelOf, serviceOptions, timelineOptions, t
 
 export type Inquiry = Pick<InquiryPayload, "name" | "email" | "company" | "service" | "budget" | "timeline" | "message" | "intent" | "availability">;
 
-const INK = "#0a0e17";
-const ACCENT = "#ff6a2b";
-const BODY = "#3b4352";
-const FAINT = "#5d6577";
-const RULE = "#e3e0d6";
-const PAPER = "#f6f4ef";
+const INK = "#0b1f3d";
+const ACCENT = "#9db8de";
+const BODY = "#3f4e69";
+const FAINT = "#5a6882";
+const RULE = "#dde5f0";
+const PAPER = "#f4f7fb";
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
