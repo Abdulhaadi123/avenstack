@@ -88,32 +88,34 @@ It is plain WebGL 2 (no three.js) in `scene3d/device-scene.ts`, wrapped by `comp
 
 ## Brand assets
 
-The logo is an "A" whose crossbar is a stack of two layers: the ember layer on top is the part of the stack that moves things
-forward. The wordmark is Geist (SemiBold "Avenstack", Regular "Tech"). **`public/brand/avenstack-brand-guidelines.pdf` is the
-two-page brand sheet** (versions, clear space, colour, type, misuse). The files in `public/brand/`:
+The logo is the company's initials: a white "A" beside an ink "S", drawn with one stroke weight on an ember tile. The wordmark
+is Geist (SemiBold "Avenstack", Regular "Tech"). **`public/brand/avenstack-brand-guidelines.pdf` is the two-page brand sheet**
+(versions, clear space, colour, type, misuse). The files in `public/brand/`:
 
 | File | Use |
 | --- | --- |
 | `avenstack-logo.svg` / `.png` | Full colour, on white or light backgrounds |
-| `avenstack-logo-reversed.svg` / `.png` | On dark backgrounds (ink `#0a0e17`) |
-| `avenstack-logo-black.svg` / `.png`, `avenstack-logo-white.svg` / `.png` | One colour: print, stamps, embossing, watermarks, or on the ember colour |
+| `avenstack-logo-reversed.svg` / `.png` | The same ember tile with a light wordmark, on dark backgrounds (ink `#0a0e17`) |
+| `avenstack-logo-black.svg` / `.png`, `avenstack-logo-white.svg` / `.png` | One colour, letters knocked out of the tile: print, stamps, embossing, watermarks, or on the ember colour |
 | `avenstack-logo-stacked.svg` / `.png`, `avenstack-logo-stacked-reversed.svg` / `.png` | Mark above the wordmark: for tall or square spaces |
-| `avenstack-mark.svg`, `avenstack-mark-reversed.svg`, `avenstack-mark-1024.png`, `avenstack-mark-reversed-1024.png` | The "A" on its own, for avatars and small spaces |
-| `avenstack-mark.png` | 512 px mark on an ink tile, used in structured data |
+| `avenstack-mark.svg`, `avenstack-mark-ink.svg`, `avenstack-mark-1024.png`, `avenstack-mark-ink-1024.png` | The "AS" mark on its own (ember tile, and an ink tile for orange backgrounds) |
+| `avenstack-avatar.svg`, `avenstack-avatar-1024.png` | Full-bleed ember square for social profiles, which crop to a circle or rounded square |
+| `avenstack-mark.png` | 512 px full-bleed square, used in structured data |
 
 The favicon (`app/icon.svg`) and the iOS icon (`app/apple-icon.png`) are generated too. Colours: ink `#0a0e17`, text `#0f1623`,
 slate `#667085`, ember `#ff6a2b`, on-dark `#f4f2ec`. Keep clear space on every side of at least half the height of the mark; do
 not stretch, rotate, recolour or add effects to it; and do not set the full logo below 24 px high (about 137 px wide) or the mark
 alone below 16 px.
 
-To change the logo, edit the geometry in `scripts/build-brand.py`, mirror it in `components/Logo.tsx` and `lib/og.tsx`, then run
+To change the logo, edit the geometry in `scripts/build-brand.py`, then run
 
 ```bash
 python3 scripts/build-brand.py && node scripts/render-brand.mjs && node scripts/render-brand-guide.mjs
 ```
 
-(needs `pip install fonttools uharfbuzz`, and Playwright for the PNGs and the PDF). The wordmark in the site header and footer is
-live text, so it follows the site font.
+(needs `pip install fonttools uharfbuzz`, and Playwright for the PNGs and the PDF). The script also writes
+`lib/brand-mark.ts`, which the header/footer logo (`components/Logo.tsx`) and the share images (`lib/og.tsx`) import, so
+there is nothing to copy by hand. The wordmark in the site header and footer is live text, so it follows the site font.
 
 ## Accessibility and performance notes
 

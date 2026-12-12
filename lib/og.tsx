@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { MARK } from "./brand-mark";
 import { company } from "./company";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -10,13 +11,13 @@ const ACCENT = "#ff6a2b";
 const LIGHT = "#f4f2ec";
 const MUTED = "#b9bfcc";
 
-/** The mark, drawn for the image renderer (explicit colours: it does not read CSS). Same geometry as components/Logo.tsx. */
+/** The mark, drawn for the image renderer (explicit colours: it does not read CSS). The shapes are shared with components/Logo.tsx. */
 function Mark({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48">
-      <path d="M19.6 3H28.4L46 45H37.2L24 13.5L10.8 45H2Z" fill={LIGHT} />
-      <path d="M18.85 24.6H29.15L31.5 30.2H16.5Z" fill={ACCENT} />
-      <path d="M15.16 33.4H32.84L35.19 39H12.81Z" fill={LIGHT} />
+      <path d={MARK.tile} fill={MARK.ember} />
+      <path d={MARK.a} fill={MARK.white} fillRule="evenodd" />
+      <path d={MARK.s} fill={MARK.ink} />
     </svg>
   );
 }

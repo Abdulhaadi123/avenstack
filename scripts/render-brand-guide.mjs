@@ -17,18 +17,24 @@ const read = (f) => readFile(path.join(root, "public/brand", f), "utf8");
 // strip the fixed pixel size so CSS controls it
 const inline = (svg, cls = "") => svg.replace(/ width="\d+" height="\d+"/, "").replace("<svg ", `<svg class="${cls}" `);
 
-const [logo, logoRev, stacked, mark] = await Promise.all(
-  ["avenstack-logo.svg", "avenstack-logo-reversed.svg", "avenstack-logo-stacked.svg", "avenstack-mark.svg"].map(read),
+const [logo, logoRev, stacked, mark, markInk] = await Promise.all(
+  [
+    "avenstack-logo.svg",
+    "avenstack-logo-reversed.svg",
+    "avenstack-logo-stacked.svg",
+    "avenstack-mark.svg",
+    "avenstack-mark-ink.svg",
+  ].map(read),
 );
 const font = path.join(root, "app/fonts/Geist-Variable.woff2");
 
 const swatches = [
   ["Ink", "#0a0e17", "Dark surfaces, the footer and the closing call to action"],
-  ["Text", "#0f1623", "The logo and body text on light backgrounds"],
+  ["Text", "#0f1623", "The wordmark and body text on light backgrounds"],
   ["Slate", "#667085", "Secondary text and the “Tech” half of the wordmark"],
   ["Paper", "#f5f6f8", "Alternate section background"],
   ["Hairline", "#e1e4ea", "Rules and borders"],
-  ["Ember", "#ff6a2b", "The accent: the top layer of the mark and buttons on dark"],
+  ["Ember", "#ff6a2b", "The tile of the mark, and the accent on buttons and links"],
 ];
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(", ");
 
@@ -70,13 +76,13 @@ ul.files{columns:2;column-gap:8mm;padding-left:4mm}ul.files li{font-size:7.6pt;l
     <div class="tile dark">${inline(logoRev, "l")}<span class="cap">Reversed, on ink</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">
       <div class="tile paper">${inline(stacked, "s")}<span class="cap">Stacked</span></div>
-      <div class="tile">${inline(mark, "m")}<span class="cap">The mark</span></div>
+      <div class="tile"><div style="display:flex;gap:5mm">${inline(mark, "m")}${inline(markInk, "m")}</div><span class="cap">The mark: ember and ink</span></div>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:7mm">
-    <div><h2>The idea</h2><p>An &ldquo;A&rdquo; whose crossbar is a stack of two layers. The ember layer on top is the part of the stack that moves things forward. Bold, geometric and calm: made to sit beside serious software.</p></div>
+    <div><h2>The idea</h2><p>The company&rsquo;s initials: a white &ldquo;A&rdquo; beside an ink &ldquo;S&rdquo;, drawn with one stroke weight on an ember tile. The tile is the brand colour, so the mark is recognisable on its own at any size, from a browser tab to a sign.</p></div>
     <div><h2>Clear space and size</h2><p>Keep clear space on every side of at least half the height of the mark. Use the full logo no smaller than 24&nbsp;px high on screen (about 137&nbsp;px wide) or 8&nbsp;mm in print; the mark alone no smaller than 16&nbsp;px.</p></div>
-    <div><h2>Which version</h2><p>Full colour on white or light grey. Reversed on ink. One-colour black or white for print, stamps, embossing and on the ember colour. Use the stacked version where the space is tall or square, such as an avatar.</p></div>
+    <div><h2>Which version</h2><p>Full colour on white or light grey; the same ember tile with a light wordmark on ink. One-colour black or white for print, stamps and embossing. On an ember background use the white logo or the ink mark. Use the stacked version where the space is tall or square.</p></div>
   </div>
 </section>
 
@@ -93,18 +99,18 @@ ul.files{columns:2;column-gap:8mm;padding-left:4mm}ul.files li{font-size:7.6pt;l
       <p class="label">Website type</p>
       <p><b style="color:#0f1623">Geist</b> for headings and body text, and <b style="color:#0f1623">Geist Mono</b> for small labels. Both are open source (SIL Open Font License) and bundled with the website.</p>
       <p class="label" style="margin-top:5mm">Files</p>
-      <ul class="files"><li>avenstack-logo (.svg .png)</li><li>avenstack-logo-reversed</li><li>avenstack-logo-black / -white</li><li>avenstack-logo-stacked (+ reversed)</li><li>avenstack-mark (.svg, 1024 px .png)</li><li>avenstack-mark-reversed</li><li>icon.svg (favicon), apple-icon.png</li></ul>
+      <ul class="files"><li>avenstack-logo (.svg .png)</li><li>avenstack-logo-reversed</li><li>avenstack-logo-black / -white</li><li>avenstack-logo-stacked (+ reversed)</li><li>avenstack-mark, avenstack-mark-ink (.svg, 1024 px .png)</li><li>avenstack-avatar (full-bleed square for social profiles)</li><li>icon.svg (favicon), apple-icon.png</li></ul>
     </div>
     <div class="dont"><p class="label">Please don&rsquo;t</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">
         <div class="tile">${inline(logo, "").replace("<svg ", '<svg style="transform:scaleX(1.28)" ')}<span class="x-badge">&times;</span><span class="cap">Stretch or squash</span></div>
         <div class="tile">${inline(logo, "").replace("<svg ", '<svg style="transform:rotate(-9deg)" ')}<span class="x-badge">&times;</span><span class="cap">Rotate</span></div>
         <div class="tile">${inline(logo, "").replace("<svg ", '<svg style="filter:hue-rotate(150deg) saturate(3)" ')}<span class="x-badge">&times;</span><span class="cap">Recolour</span></div>
-        <div class="tile ember">${inline(logo, "")}<span class="x-badge" style="color:#0a0e17">&times;</span><span class="cap">Low contrast: use white</span></div>
+        <div class="tile ember">${inline(logo, "")}<span class="x-badge" style="color:#0a0e17">&times;</span><span class="cap">Ember on ember: use white</span></div>
         <div class="tile paper" style="background:repeating-linear-gradient(45deg,#e1e4ea 0 3mm,#f5f6f8 3mm 6mm)">${inline(logo, "")}<span class="x-badge">&times;</span><span class="cap">Busy backgrounds</span></div>
         <div class="tile">${inline(logo, "").replace("<svg ", '<svg style="filter:drop-shadow(1.2mm 1.2mm 0.6mm rgba(0,0,0,.5))" ')}<span class="x-badge">&times;</span><span class="cap">Effects and shadows</span></div>
       </div>
-      <p style="margin-top:4mm;font-size:7.4pt">Do not add outlines, gradients or effects, rearrange the parts, or set the wordmark in another typeface.</p>
+      <p style="margin-top:4mm;font-size:7.4pt">Do not add outlines, gradients or effects, move the letters out of the tile, or set the wordmark in another typeface.</p>
     </div>
   </div>
 </section>
