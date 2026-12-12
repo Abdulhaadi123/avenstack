@@ -9,17 +9,17 @@
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
   .logo-mark {
-    width: 2.1rem;
-    height: auto;
+    width: 2rem;
+    height: 2rem;
     flex: none;
   }
   .logo-word {
-    font-size: 1.2rem;
+    font-size: 1.28rem;
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
   .logo-word span {

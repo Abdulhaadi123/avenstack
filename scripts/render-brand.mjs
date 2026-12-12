@@ -1,0 +1,58 @@
+// Rasterises the logo SVGs that scripts/build-brand.py writes: transparent PNGs of the logo, the 512 px mark used in
+// structured data (public/brand/avenstack-mark.png) and the iOS home-screen icon (app/apple-icon.png).
+//
+//   python3 scripts/build-brand.py
+//   node scripts/render-brand.mjs
+//
+// It needs Playwright with a Chromium browser (not a dependency of the site): npm i -D playwright && npx playwright install chromium
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const sharp = require("sharp");
+
+const brand = (f) => new URL(`../public/brand/${f}`, import.meta.url).pathname;
+const INK = "#0a0e17";
+
+const browser = await chromium.launch();
+
+/** Renders SVG markup at a pixel size, on a transparent (or given) background. */
+async function render(svg, width, height, background = "transparent") {
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await page.setContent(
+    `<html><body style="margin:0;background:${background};width:${width}px;height:${height}px;display:grid;place-items:center">${svg}</body></html>`,
+  );
+  const png = await page.screenshot({ omitBackground: background === "transparent" });
+  await page.close();
+  return png;
+}
+
+const sized = (svg, w, h) => svg.replace(/ width="\d+" height="\d+"/, ` width="${w}" height="${h}"`);
+
+// the logo, 1600 px wide, transparent
+for (const [svgName, pngName] of [
+  ["avenstack-logo.svg", "avenstack-logo.png"],
+  ["avenstack-logo-reversed.svg", "avenstack-logo-reversed.png"],
+]) {
+  const svg = await readFile(brand(svgName), "utf8");
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) 48"/);
+  const w = 1600;
+  const h = Math.round((w * 48) / parseFloat(vb[1]));
+  const png = await render(sized(svg, w, h), w, h);
+  await sharp(png).png({ compressionLevel: 9 }).toFile(brand(pngName));
+  console.log("public/brand/" + pngName, `${w}x${h}`);
+}
+
+// the mark on an ink tile: 512 px for structured data, 180 px for iOS
+const mark = await readFile(brand("avenstack-mark-reversed.svg"), "utf8");
+for (const [file, size, inner] of [
+  [brand("avenstack-mark.png"), 512, 300],
+  [new URL("../app/apple-icon.png", import.meta.url).pathname, 180, 112],
+]) {
+  const png = await render(sized(mark, inner, inner), size, size, INK);
+  await sharp(png).flatten({ background: INK }).png({ compressionLevel: 9 }).toFile(file);
+  console.log(file.replace(new URL("..", import.meta.url).pathname, ""), `${size}x${size}`);
+}
+
+await browser.close();

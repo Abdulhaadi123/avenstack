@@ -10,14 +10,13 @@ const ACCENT = "#ff6a2b";
 const LIGHT = "#f4f2ec";
 const MUTED = "#b9bfcc";
 
-/** The mark, drawn for the image renderer (explicit colours: it does not read CSS). */
+/** The mark, drawn for the image renderer (explicit colours: it does not read CSS). Same geometry as components/Logo.tsx. */
 function Mark({ size }: { size: number }) {
   return (
-    <svg width={size} height={(size * 36) / 40} viewBox="0 0 40 36">
-      <rect x="15" y="2" width="10" height="8" rx="1.6" fill={ACCENT} />
-      <rect x="9.5" y="12" width="21" height="8" rx="1.6" fill={LIGHT} />
-      <rect x="4" y="22" width="10" height="8" rx="1.6" fill={LIGHT} />
-      <rect x="26" y="22" width="10" height="8" rx="1.6" fill={LIGHT} />
+    <svg width={size} height={size} viewBox="0 0 48 48">
+      <path d="M19.6 3H28.4L46 45H37.4L24 13.02L10.6 45H2Z" fill={LIGHT} />
+      <path d="M18.06 26H29.94L31.95 30.8H16.05Z" fill={ACCENT} />
+      <path d="M14.71 34H33.29L35.3 38.8H12.7Z" fill={LIGHT} />
     </svg>
   );
 }
@@ -46,9 +45,10 @@ export async function renderOg({ eyebrow, title }: { eyebrow: string; title: str
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <Mark size={56} />
-          <div style={{ display: "flex", fontSize: 34, fontWeight: 600, letterSpacing: -0.5 }}>
-            Avenstack<span style={{ fontWeight: 400, color: MUTED }}>Tech</span>
+          <Mark size={60} />
+          <div style={{ display: "flex", fontSize: 36, letterSpacing: -0.7 }}>
+            <span style={{ fontWeight: 600 }}>Avenstack</span>
+            <span style={{ fontWeight: 400, color: MUTED, marginLeft: -6 }}>Tech</span>
           </div>
         </div>
 
