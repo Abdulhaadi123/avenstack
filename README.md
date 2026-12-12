@@ -89,23 +89,31 @@ It is plain WebGL 2 (no three.js) in `scene3d/device-scene.ts`, wrapped by `comp
 ## Brand assets
 
 The logo is an "A" whose crossbar is a stack of two layers: the ember layer on top is the part of the stack that moves things
-forward. The wordmark is Geist (SemiBold "Avenstack", Regular "Tech"). Files are in `public/brand/`:
+forward. The wordmark is Geist (SemiBold "Avenstack", Regular "Tech"). **`public/brand/avenstack-brand-guidelines.pdf` is the
+two-page brand sheet** (versions, clear space, colour, type, misuse). The files in `public/brand/`:
 
 | File | Use |
 | --- | --- |
 | `avenstack-logo.svg` / `.png` | Full colour, on white or light backgrounds |
 | `avenstack-logo-reversed.svg` / `.png` | On dark backgrounds (ink `#0a0e17`) |
-| `avenstack-logo-black.svg`, `avenstack-logo-white.svg` | One colour: print, stamps, embossing, watermarks, or on the ember colour |
-| `avenstack-mark.svg`, `avenstack-mark-reversed.svg` | The "A" on its own, for avatars and small spaces |
+| `avenstack-logo-black.svg` / `.png`, `avenstack-logo-white.svg` / `.png` | One colour: print, stamps, embossing, watermarks, or on the ember colour |
+| `avenstack-logo-stacked.svg` / `.png`, `avenstack-logo-stacked-reversed.svg` / `.png` | Mark above the wordmark: for tall or square spaces |
+| `avenstack-mark.svg`, `avenstack-mark-reversed.svg`, `avenstack-mark-1024.png`, `avenstack-mark-reversed-1024.png` | The "A" on its own, for avatars and small spaces |
 | `avenstack-mark.png` | 512 px mark on an ink tile, used in structured data |
 
 The favicon (`app/icon.svg`) and the iOS icon (`app/apple-icon.png`) are generated too. Colours: ink `#0a0e17`, text `#0f1623`,
-ember `#ff6a2b`, on-dark `#f4f2ec`. Keep clear space around the logo of at least the height of the top layer's width, do not
-stretch, recolour or rotate it, and do not set it below 24 px high (the mark alone: 16 px).
+slate `#667085`, ember `#ff6a2b`, on-dark `#f4f2ec`. Keep clear space on every side of at least half the height of the mark; do
+not stretch, rotate, recolour or add effects to it; and do not set the full logo below 24 px high (about 137 px wide) or the mark
+alone below 16 px.
 
 To change the logo, edit the geometry in `scripts/build-brand.py`, mirror it in `components/Logo.tsx` and `lib/og.tsx`, then run
-`python3 scripts/build-brand.py && node scripts/render-brand.mjs` (needs `pip install fonttools uharfbuzz`, and Playwright for the
-PNGs). The wordmark in the site header and footer is live text, so it follows the site font.
+
+```bash
+python3 scripts/build-brand.py && node scripts/render-brand.mjs && node scripts/render-brand-guide.mjs
+```
+
+(needs `pip install fonttools uharfbuzz`, and Playwright for the PNGs and the PDF). The wordmark in the site header and footer is
+live text, so it follows the site font.
 
 ## Accessibility and performance notes
 

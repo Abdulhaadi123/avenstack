@@ -30,15 +30,21 @@ async function render(svg, width, height, background = "transparent") {
 
 const sized = (svg, w, h) => svg.replace(/ width="\d+" height="\d+"/, ` width="${w}" height="${h}"`);
 
-// the logo, 1600 px wide, transparent
-for (const [svgName, pngName] of [
-  ["avenstack-logo.svg", "avenstack-logo.png"],
-  ["avenstack-logo-reversed.svg", "avenstack-logo-reversed.png"],
-]) {
+// the logos, transparent: horizontal ones 1600 px wide, stacked ones 1000 px wide, marks 1024 px square
+const jobs = [
+  ["avenstack-logo.svg", "avenstack-logo.png", 1600],
+  ["avenstack-logo-reversed.svg", "avenstack-logo-reversed.png", 1600],
+  ["avenstack-logo-black.svg", "avenstack-logo-black.png", 1600],
+  ["avenstack-logo-white.svg", "avenstack-logo-white.png", 1600],
+  ["avenstack-logo-stacked.svg", "avenstack-logo-stacked.png", 1000],
+  ["avenstack-logo-stacked-reversed.svg", "avenstack-logo-stacked-reversed.png", 1000],
+  ["avenstack-mark.svg", "avenstack-mark-1024.png", 1024],
+  ["avenstack-mark-reversed.svg", "avenstack-mark-reversed-1024.png", 1024],
+];
+for (const [svgName, pngName, w] of jobs) {
   const svg = await readFile(brand(svgName), "utf8");
-  const vb = svg.match(/viewBox="0 0 ([\d.]+) 48"/);
-  const w = 1600;
-  const h = Math.round((w * 48) / parseFloat(vb[1]));
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const h = Math.round((w * parseFloat(vb[2])) / parseFloat(vb[1]));
   const png = await render(sized(svg, w, h), w, h);
   await sharp(png).png({ compressionLevel: 9 }).toFile(brand(pngName));
   console.log("public/brand/" + pngName, `${w}x${h}`);

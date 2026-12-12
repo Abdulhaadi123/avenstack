@@ -9,9 +9,9 @@
 export function Mark({ className, accent = "var(--accent)" }: { className?: string; accent?: string }) {
   return (
     <svg className={className} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path d="M19.6 3H28.4L46 45H37.4L24 13.02L10.6 45H2Z" fill="currentColor" />
-      <path d="M18.06 26H29.94L31.95 30.8H16.05Z" fill={accent} />
-      <path d="M14.71 34H33.29L35.3 38.8H12.7Z" fill="currentColor" />
+      <path d="M19.6 3H28.4L46 45H37.2L24 13.5L10.8 45H2Z" fill="currentColor" />
+      <path d="M18.85 24.6H29.15L31.5 30.2H16.5Z" fill={accent} />
+      <path d="M15.16 33.4H32.84L35.19 39H12.81Z" fill="currentColor" />
     </svg>
   );
 }

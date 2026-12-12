@@ -30,8 +30,8 @@ ON_DARK, MUTED_ON_DARK = "#f4f2ec", "#9aa3b5"
 EMBER = "#ff6a2b"
 
 # ---- the mark, on a 48 x 48 grid ----------------------------------------------------------------------------------
-CX, TOP, BASE, W0, WB, TL = 24.0, 3.0, 45.0, 4.4, 22.0, 8.6
-BARS = [(26.0, 30.8, "accent"), (34.0, 38.8, "main")]
+CX, TOP, BASE, W0, WB, TL = 24.0, 3.0, 45.0, 4.4, 22.0, 8.8
+BARS = [(24.6, 30.2, "accent"), (33.4, 39.0, "main")]
 
 
 def _outer_hw(y):
@@ -102,6 +102,25 @@ def logo_svg(main, muted, accent):
     )
 
 
+def stacked_svg(main, muted, accent):
+    """The mark centred above the wordmark: for avatars, covers and anywhere a tall space is available."""
+    size = 31.0
+    k = 1.9  # the mark is drawn larger here, so it keeps its presence above the wide wordmark
+    _, width = wordmark(0.0, 0.0, size, main, muted)
+    pad = 6.0
+    total_w = width + pad * 2
+    mark_h = 48.0 * k
+    mark_x = (total_w - 48.0 * k) / 2
+    baseline = mark_h + 10.0 + 0.71 * size
+    wm, _ = wordmark(pad, baseline, size, main, muted)
+    height = baseline + 7.0  # leaves room for the descenders
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w:.1f} {height:.1f}" width="{total_w * 4:.0f}" '
+        f'height="{height * 4:.0f}" role="img" aria-label="AvenstackTech"><g transform="translate({mark_x:.2f} 0) scale({k})">'
+        f"{mark_shapes(main, accent)}</g>{wm}</svg>\n"
+    )
+
+
 def mark_svg(main, accent):
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="192" height="192" role="img" '
@@ -132,6 +151,8 @@ if __name__ == "__main__":
     # one-colour versions for print, embossing, stamps and watermarks
     write("avenstack-logo-black.svg", logo_svg("#000000", "#000000", "#000000"))
     write("avenstack-logo-white.svg", logo_svg("#ffffff", "#ffffff", "#ffffff"))
+    write("avenstack-logo-stacked.svg", stacked_svg(PAPER_TEXT, MUTED_ON_LIGHT, EMBER))
+    write("avenstack-logo-stacked-reversed.svg", stacked_svg(ON_DARK, MUTED_ON_DARK, EMBER))
     # the mark on its own
     write("avenstack-mark.svg", mark_svg(PAPER_TEXT, EMBER))
     write("avenstack-mark-reversed.svg", mark_svg(ON_DARK, EMBER))
